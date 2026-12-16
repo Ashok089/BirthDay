@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FDF6F0">
+  <meta name="description" content="A handmade birthday scrapbook for the best big sister in the world.">
+  <title>Special Delivery ✿ For My Elder Sister</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cinzel:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #FDF6F0;
+      --blush: #FCE4EC;
+      --rose: #D87A93;
+      --gold: #D4AF37;
+      --sage: #8A9B79;
+      --lavender: #B5A2D8;
+      --ink: #493843;
+      --muted: #806f79;
+      --serif: 'Playfair Display', Georgia, serif;
+      --script: 'Caveat', cursive;
+      --sans: 'Poppins', sans-serif;
+      --stamp: 'Cinzel', Georgia, serif;
+      --card-shadow: 0 22px 50px rgba(111,70,82,.12), 0 3px 10px rgba(111,70,82,.06);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; min-width: 320px; overflow-x: hidden; color: var(--ink); background: linear-gradient(140deg,var(--paper),#fffaf5 48%,var(--blush)); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    body::before { position: fixed; z-index: -2; inset: 0; content: ''; opacity: .3; background-image: radial-gradient(rgba(141,94,105,.11) .7px,transparent .7px); background-size: 15px 15px; pointer-events: none; }
+    button { font: inherit; }
+    a { color: inherit; }
+    .ambient { position: fixed; z-index: -1; width: 40vw; height: 40vw; min-width: 270px; min-height: 270px; border-radius: 50%; filter: blur(105px); opacity: .22; pointer-events: none; animation: cloud-drift 23s ease-in-out infinite alternate; }
+    .ambient.rose { top: -13%; left: -12%; background: #eab0bd; }
+    .ambient.lavender { top: 38%; right: -17%; background: #c8b9e8; animation-delay: -8s; }
+    .ambient.sage { bottom: -19%; left: 25%; background: #c8d2ba; animation-delay: -14s; }
+    @keyframes cloud-drift { to { transform: translate(7vw,7vh) scale(1.15); } }
+    #sparkle-canvas, #confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    #snow-canvas { position: fixed; z-index: 110; inset: 0; width: 100%; height: 100%; opacity: .72; pointer-events: none; }
+    #sparkle-canvas { z-index: 0; }
+    #confetti-canvas { z-index: 20; }
+    #wish-star-layer { position: fixed; z-index: 115; inset: 0; overflow: hidden; pointer-events: none; }
+    .wish-shooting-star { position: fixed; top: var(--start-y); left: var(--start-x); display: flex; align-items: center; gap: 9px; color: #fff8df; font: 600 1rem var(--script); text-shadow: 0 2px 12px rgba(38,33,45,.55); white-space: nowrap; animation: send-wish 1.9s cubic-bezier(.16,.7,.25,1) forwards; }
+    .wish-shooting-star > span { max-width: min(72vw,430px); overflow: hidden; text-overflow: ellipsis; }
+    .wish-shooting-star::before { position: absolute; top: 50%; left: -105px; width: 110px; height: 3px; content: ''; border-radius: 50%; background: linear-gradient(90deg,transparent,rgba(255,240,167,.18),rgba(255,246,194,.95)); filter: blur(1px); transform: translateY(-50%); }
+    .wish-shooting-star::after { content: '✦'; color: #fff4ad; font: 700 2rem/1 var(--sans); filter: drop-shadow(0 0 10px rgba(255,244,173,.85)); }
+    @keyframes send-wish { 0% { opacity: 0; transform: translate(0,0) rotate(-20deg) scale(.55); } 14% { opacity: 1; transform: translate(0,0) rotate(-20deg) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--travel-x),var(--travel-y)) rotate(-20deg) scale(.72); } }
+    .page { position: relative; z-index: 1; }
+    .glass { background: rgba(255,255,255,.62); border: 1px solid rgba(212,175,55,.28); box-shadow: var(--card-shadow); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .wrap { width: min(1120px,calc(100% - 48px)); margin-inline: auto; }
+    .script { font-family: var(--script); }
+    .eyebrow, .kicker { font: 600 .68rem var(--stamp); letter-spacing: .13em; text-transform: uppercase; color: #a56d79; }
+
+    /* Opening postcard: flip the front over to reveal the birthday message. */
+    .opening { position: relative; display: grid; min-height: 100svh; place-items: center; padding: 48px 20px; overflow: hidden; isolation: isolate; }
+    .opening::before, .opening::after { position: absolute; z-index: -1; color: rgba(216,122,147,.2); font-size: clamp(5rem,15vw,12rem); pointer-events: none; }
+    .opening::before { top: 2%; left: 2%; content: '❀'; transform: rotate(-18deg); }
+    .opening::after { right: 3%; bottom: 1%; content: '✿'; transform: rotate(12deg); }
+    .postcard-wrap { position: relative; width: min(680px,100%); perspective: 1500px; }
+    .postcard { position: relative; min-height: 420px; transform-style: preserve-3d; transition: transform 1.15s cubic-bezier(.2,.72,.2,1); }
+    .postcard.is-open { transform: rotateY(-180deg); }
+    .postcard-face { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: clamp(28px,6vw,58px); overflow: hidden; border: 1px solid rgba(212,175,55,.65); border-radius: 8px; background: linear-gradient(130deg,rgba(255,255,255,.86),rgba(255,246,240,.9)),repeating-linear-gradient(0deg,transparent 0 31px,rgba(216,122,147,.075) 31px 32px); box-shadow: 0 28px 75px rgba(116,73,83,.2),inset 0 0 0 7px rgba(255,255,255,.38),inset 0 0 0 8px rgba(212,175,55,.15); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .postcard-front { align-items: flex-start; }
+    .postcard-back { align-items: center; text-align: center; transform: rotateY(180deg); background: radial-gradient(ellipse at 50% 0%,rgba(252,228,236,.9),rgba(255,250,245,.95) 68%); }
+    .postcard-front::before, .postcard-back::before { position: absolute; inset: 13px; content: ''; border: 1px dashed rgba(216,122,147,.34); pointer-events: none; }
+    .postcard-topline { color: #9a7a78; font: 600 .65rem var(--stamp); letter-spacing: .2em; text-transform: uppercase; }
+    .postcard-title { max-width: 440px; margin: 21px 0 10px; font: italic 800 clamp(2.4rem,6vw,4.2rem)/1.03 var(--serif); color: #724e5b; }
+    .postcard-note { margin: 0; color: #76666d; font: 500 clamp(1.45rem,3.8vw,2rem)/1.1 var(--script); }
+    .postmark { position: absolute; top: 25px; right: 27px; display: grid; width: 93px; height: 105px; place-items: center; border: 1px dashed rgba(138,155,121,.75); color: #738366; background: rgba(232,239,222,.52); font: 600 .55rem/1.6 var(--stamp); text-align: center; transform: rotate(4deg); }
+    .postmark span { font-size: 1.6rem; line-height: 1; }
+    .seal-button { position: absolute; z-index: 3; right: 25px; bottom: 24px; display: grid; width: 116px; height: 116px; place-items: center; padding: 13px; border: 0; border-radius: 50%; color: #fff8f1; background: radial-gradient(circle at 35% 28%,#e7a5aa,#a64f68 70%,#79384e); box-shadow: inset 0 3px 8px rgba(255,255,255,.45),inset 0 -7px 12px rgba(82,27,42,.35),0 8px 18px rgba(96,48,62,.24); font: 600 .53rem/1.5 var(--stamp); letter-spacing: .045em; text-align: center; cursor: pointer; transform: rotate(-9deg); transition: transform .25s,filter .25s; }
+    .seal-button::before { position: absolute; inset: 7px; content: ''; border: 1px solid rgba(255,238,226,.5); border-radius: inherit; }
+    .seal-button:hover { filter: brightness(1.08); transform: rotate(0) scale(1.06); }
+    .postcard.is-open .seal-button { opacity: 0; pointer-events: none; }
+    .front-hint { display: flex; gap: 8px; align-items: center; margin-top: 21px; color: #a26b79; font: 600 1.1rem var(--script); }
+    .front-hint span { color: var(--gold); }
+    .postcard-back .postcard-topline { color: #9b747d; }
+    .welcome-title { margin: 17px 0 5px; font: italic 800 clamp(2.7rem,7vw,5.2rem)/.95 var(--serif); letter-spacing: -.045em; color: #8e5366; text-shadow: 0 4px 20px rgba(216,122,147,.19); }
+    .welcome-sub { margin: 0; color: #806c77; font: 600 clamp(1.55rem,4vw,2.4rem) var(--script); }
+    .scroll-button, .cut-button { display: inline-flex; gap: 10px; align-items: center; justify-content: center; margin-top: 25px; padding: 13px 19px; border: 1px solid rgba(150,88,107,.25); border-radius: 999px; color: white; background: linear-gradient(110deg,#c7798d,#a76580); box-shadow: 0 8px 20px rgba(166,84,108,.2); font-size: .73rem; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform .2s,box-shadow .2s; }
+    .scroll-button:hover, .cut-button:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(166,84,108,.27); }
+    .floating-bear { position: absolute; z-index: 2; width: 82px; height: 94px; filter: drop-shadow(0 10px 8px rgba(103,67,72,.14)); animation: teddy-bob 3s ease-in-out infinite; }
+    .bear-left { left: max(2%,calc(50% - 455px)); bottom: 11%; transform: rotate(-8deg); }
+    .bear-right { right: max(2%,calc(50% - 455px)); top: 12%; width: 72px; animation-delay: -1.5s; }
+    @keyframes teddy-bob { 50% { translate: 0 -10px; rotate: 3deg; } }
+    @keyframes teddy-bob { 50% { translate: 0 -10px; rotate: 3deg; } }
+    .postcard-roses { position: absolute; left: 24px; bottom: 18px; color: #bd7182; font-size: 1.35rem; letter-spacing: 5px; }
+    .twinkle { position: absolute; color: #d3ac58; opacity: .75; animation: twinkle 2.4s ease-in-out infinite; }
+    .twinkle.t1 { top: 11%; left: 15%; font-size: 1.2rem; }
+    .twinkle.t2 { top: 22%; right: 14%; font-size: .9rem; animation-delay: -.8s; }
+    .twinkle.t3 { bottom: 15%; right: 13%; font-size: 1.4rem; animation-delay: -1.4s; }
+    @keyframes twinkle { 50% { opacity: .25; transform: scale(.7) rotate(25deg); } }
+
+    main { padding-bottom: 70px; }
+    .section { position: relative; padding: 86px 0 24px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 26px; margin-bottom: 30px; }
+    .section-heading h2 { margin: 7px 0 0; color: #604753; font: italic 800 clamp(2.4rem,5.5vw,4.25rem)/.98 var(--serif); letter-spacing: -.035em; }
+    .section-heading p { max-width: 345px; margin: 0 0 5px; color: var(--muted); font-size: .82rem; line-height: 1.75; }
+    .cake-section { padding-top: 52px; }
+    .cake-card { position: relative; display: flex; min-height: 495px; flex-direction: column; align-items: center; overflow: hidden; padding: 116px 20px 34px; border-radius: 24px; }
+    .cake-card::before, .cake-card::after { position: absolute; color: rgba(216,122,147,.23); font-size: 4.2rem; pointer-events: none; }
+    .cake-card::before { top: 15px; left: 22px; content: '❀'; transform: rotate(-24deg); }
+    .cake-card::after { right: 22px; bottom: 11px; content: '✿'; transform: rotate(20deg); }
+    .cake-title { position: absolute; top: 31px; left: 20px; right: 20px; z-index: 2; margin: 0; color: #76505c; font: italic 700 clamp(1.65rem,4vw,2.65rem) var(--serif); text-align: center; }
+    .cake-prompt { position: absolute; top: 80px; left: 20px; right: 20px; z-index: 2; margin: 0; color: #8f6c79; font: 600 1.35rem var(--script); text-align: center; }
+    .cake-stage { position: relative; width: min(390px,calc(100vw - 42px)); height: 255px; flex: 0 0 255px; margin-top: 0; }
+    .cake { position: absolute; bottom: 27px; left: 50%; width: 72%; height: 176px; transform: translateX(-50%); }
+    .cake-plate { position: absolute; z-index: 1; bottom: 0; left: -6%; width: 112%; height: 22px; border: 1px solid rgba(176,132,62,.8); border-radius: 50%; background: linear-gradient(180deg,#fff0c8 0%,#d9b36f 42%,#c39652 100%); box-shadow: 0 7px 12px rgba(120,83,59,.17),inset 0 2px 3px rgba(255,255,255,.75); }
+    .cake-bottom { position: absolute; z-index: 1; bottom: 16px; left: 4%; width: 92%; height: 78px; overflow: hidden; border: 1px solid rgba(155,99,105,.28); border-radius: 8px 8px 19px 19px; background: linear-gradient(180deg,#f7d9d2 0 14%,#d9879d 14% 48%,#fff0dc 48% 62%,#ca7c91 62% 100%); box-shadow: inset 0 -9px 14px rgba(147,77,94,.13),inset 0 3px 4px rgba(255,255,255,.43); transition: clip-path .55s cubic-bezier(.2,.8,.2,1); }
+    .cake-bottom::before { position: absolute; top: -1px; left: -1%; width: 102%; height: 27px; content: ''; background: linear-gradient(90deg,#fff2e1,#f4cbd0 48%,#fff0dc); clip-path: polygon(0 0,100% 0,100% 73%,93% 73%,90% 100%,85% 73%,73% 73%,69% 91%,63% 73%,49% 73%,46% 100%,40% 73%,29% 73%,25% 94%,19% 73%,8% 73%,5% 100%,0 82%); }
+    .cake-icing { position: absolute; z-index: 2; top: 46px; left: 3%; width: 94%; height: 52px; border: 1px solid rgba(255,255,255,.78); border-radius: 50%; background: radial-gradient(circle at 15% 46%,#d87a93 0 2px,transparent 2.8px),radial-gradient(circle at 28% 60%,#8a9b79 0 2px,transparent 2.8px),radial-gradient(circle at 39% 39%,#d4af37 0 2px,transparent 2.8px),radial-gradient(circle at 63% 56%,#d87a93 0 2px,transparent 2.8px),radial-gradient(circle at 77% 36%,#8a9b79 0 2px,transparent 2.8px),radial-gradient(circle at 88% 55%,#d4af37 0 2px,transparent 2.8px),linear-gradient(135deg,#fff4df,#f5cdd2 58%,#e8d3e7); box-shadow: 0 0 22px rgba(216,122,147,.25),inset 0 2px 4px rgba(255,255,255,.75); transition: clip-path .55s cubic-bezier(.2,.8,.2,1); }
+    .cake-icing::after { position: absolute; top: 11px; left: 9%; width: 82%; height: 8px; content: ''; border-radius: 50%; background: rgba(255,255,255,.55); }
+    .cake-slice { position: absolute; z-index: 4; right: 2.5%; bottom: 17px; width: 34%; height: 91px; background: linear-gradient(180deg,#d9879d 0 42%,#fff0dc 42% 60%,#ca7c91 60% 100%); clip-path: polygon(0 0,100% 18%,100% 100%,0 100%); filter: drop-shadow(4px 5px 3px rgba(111,65,80,.2)); opacity: 0; transform: translate(0,0) rotate(0); transform-origin: 12% 90%; transition: transform .8s cubic-bezier(.2,.8,.2,1),opacity .2s; }
+    .cake-slice::before { position: absolute; top: -2px; left: -2%; width: 104%; height: 26px; content: ''; border: 1px solid rgba(255,255,255,.6); border-radius: 50%; background: radial-gradient(circle at 24% 55%,#d87a93 0 2px,transparent 2.7px),radial-gradient(circle at 67% 38%,#d4af37 0 2px,transparent 2.7px),linear-gradient(135deg,#fff4df,#f5cdd2); }
+    .cake.is-cut .cake-bottom { clip-path: polygon(0 0,61% 0,76% 100%,0 100%); }
+    .cake.is-cut .cake-icing { clip-path: polygon(0 0,61% 0,76% 100%,0 100%); }
+    .cake.is-cut .cake-slice { opacity: 1; transform: translate(31px,-9px) rotate(7deg); }
+    .cake-knife { position: absolute; z-index: 6; top: 34px; left: 37%; width: 64%; height: 48px; overflow: visible; opacity: 0; transform-origin: 13% 54%; pointer-events: none; }
+    .cake.is-cut .cake-knife { animation: knife-slice .78s .06s cubic-bezier(.3,.7,.25,1) both; }
+    @keyframes knife-slice { 0% { opacity: 0; transform: translate(22px,-22px) rotate(-18deg); } 25% { opacity: 1; } 55% { opacity: 1; transform: translate(-7px,25px) rotate(8deg); } 100% { opacity: 0; transform: translate(-21px,42px) rotate(20deg); } }
+    .candle-row { position: absolute; z-index: 5; top: 14px; left: 50%; display: flex; gap: 27px; transform: translateX(-50%); }
+    .candle { position: relative; width: 11px; height: 49px; padding: 0; border: 0; border-radius: 4px; background: repeating-linear-gradient(135deg,#fff7e8 0 6px,#d8aec2 6px 11px); box-shadow: 0 1px 5px rgba(109,74,76,.18); cursor: pointer; transition: transform .2s; }
+    .candle:hover { transform: translateY(-4px); }
+    .candle:disabled { cursor: not-allowed; filter: saturate(.55); opacity: .68; }
+    .flame { position: absolute; top: -19px; left: 2px; width: 8px; height: 15px; border-radius: 80% 10% 70% 50%; background: linear-gradient(135deg,#fff8c7,#ffbf69 63%,#e97c89); box-shadow: 0 0 15px 5px rgba(255,187,115,.48); transform-origin: 50% 100%; animation: flame-flicker .2s ease-in-out infinite alternate; }
+    .candle.is-out .flame { opacity: 0; transform: translateY(-14px) scale(.2); animation: none; }
+    .smoke { position: absolute; top: -28px; left: 1px; width: 9px; height: 9px; border-radius: 50%; background: rgba(159,139,145,.48); opacity: 0; pointer-events: none; }
+    .candle.is-out .smoke { animation: puff 1.2s ease-out forwards; }
+    @keyframes flame-flicker { to { transform: rotate(-8deg) scale(.9,1.08); } }
+    @keyframes puff { 10% { opacity: .65; } 100% { opacity: 0; transform: translate(-8px,-27px) scale(2.6); filter: blur(3px); } }
+    .cut-button { position: relative; z-index: 4; margin-top: -8px; }
+    .cut-button[hidden] { display: none; }
+    .cut-message { min-height: 22px; margin: 8px 0 0; color: #9b7180; font: 600 1.15rem var(--script); text-align: center; }
+    .wish-form { position: relative; z-index: 5; display: flex; width: min(475px,100%); flex-wrap: wrap; justify-content: center; gap: 9px; margin: 0 auto 8px; }
+    .wish-input { min-width: 0; flex: 1 1 230px; padding: 11px 15px; border: 1px solid rgba(166,99,120,.35); border-radius: 999px; outline: none; color: #684e59; background: rgba(255,255,255,.82); font-size: .75rem; box-shadow: inset 0 1px 3px rgba(100,61,72,.06); }
+    .wish-input:focus-visible { border-color: #b2607c; box-shadow: 0 0 0 3px rgba(216,122,147,.18); }
+    .wish-input:disabled { opacity: .68; }
+    .wish-send { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; padding: 10px 15px; border: 1px solid rgba(150,88,107,.25); border-radius: 999px; color: white; background: linear-gradient(110deg,#c7798d,#a76580); box-shadow: 0 6px 16px rgba(166,84,108,.18); font-size: .68rem; font-weight: 700; cursor: pointer; transition: transform .2s,box-shadow .2s; }
+    .wish-send:hover { transform: translateY(-2px); box-shadow: 0 9px 20px rgba(166,84,108,.25); }
+    .wish-send:disabled { cursor: default; opacity: .7; transform: none; }
+    .wish-status { width: 100%; min-height: 1.25em; margin: 0; color: #9b7180; font: 600 1.05rem var(--script); text-align: center; }
+    .cake-sticker { position: absolute; z-index: 2; bottom: 64px; left: clamp(12px,8vw,95px); width: 85px; animation: teddy-bob 3.2s ease-in-out infinite; }
+    .cake-flower { position: absolute; z-index: 2; right: clamp(13px,9vw,100px); bottom: 65px; color: #d9899e; font-size: 3rem; animation: float-flower 3.6s ease-in-out infinite; }
+    @keyframes float-flower { 50% { transform: translateY(-9px) rotate(7deg); } }
+
+    /* A medium-sized gift box that pops open to reveal four little surprises. */
+    .gift-section { padding-top: 70px; }
+    .gift-stage { position: relative; width: min(760px,100%); min-height: 360px; margin: 0 auto; overflow: hidden; border-radius: 25px; background: radial-gradient(ellipse at 50% 88%,rgba(216,122,147,.2),transparent 56%),linear-gradient(145deg,rgba(255,255,255,.72),rgba(252,228,236,.58)); }
+    .gift-open { position: absolute; z-index: 5; bottom: 14px; left: 50%; width: min(270px,76vw); height: 214px; padding: 0; border: 0; color: #8a5869; background: transparent; transform: translateX(-50%); cursor: pointer; }
+    .gift-stage.is-open .gift-open { z-index: 2; }
+    .gift-open:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; border-radius: 14px; }
+    .gift-open-label { position: absolute; z-index: 7; top: 0; left: 0; width: 100%; color: #8c6470; font: 600 1.35rem var(--script); transition: opacity .2s,transform .2s; }
+    .gift-open:hover .gift-open-label { transform: translateY(-3px); }
+    .gift-stage.is-open .gift-open-label { opacity: 0; }
+    .gift-box { position: absolute; bottom: 0; left: 50%; width: 220px; height: 166px; transform: translateX(-50%); }
+    .gift-base { position: absolute; bottom: 0; left: 10px; width: 200px; height: 119px; overflow: hidden; border: 1px solid rgba(151,95,98,.38); border-radius: 8px 8px 15px 15px; background: linear-gradient(115deg,#cc8292,#f3c6c6 48%,#be7789); box-shadow: 0 15px 26px rgba(106,66,74,.19),inset 0 2px 4px rgba(255,255,255,.46); }
+    .gift-base::before { position: absolute; top: 0; bottom: 0; left: 42%; width: 16%; content: ''; background: linear-gradient(90deg,#f7e6bd,#fff7df,#d9b866); box-shadow: 0 0 10px rgba(212,175,55,.25); }
+    .gift-base::after { position: absolute; right: 0; bottom: 13px; left: 0; height: 19px; content: ''; background: repeating-linear-gradient(90deg,transparent 0 15px,rgba(255,244,221,.5) 15px 17px); }
+    .gift-lid { position: absolute; z-index: 6; bottom: 116px; left: 50%; width: 220px; height: 39px; border: 1px solid rgba(151,95,98,.4); border-radius: 7px; background: linear-gradient(105deg,#e4a6ad,#f7d8c8 50%,#d78b9d); box-shadow: 0 7px 13px rgba(106,66,74,.16),inset 0 2px 4px rgba(255,255,255,.55); transform: translateX(-50%); transform-origin: 12% 100%; transition: left .72s cubic-bezier(.2,.8,.2,1),transform .72s cubic-bezier(.2,.8,.2,1),z-index 0s .72s; }
+    .gift-lid::before { position: absolute; top: 0; left: 42%; width: 16%; height: 100%; content: ''; background: linear-gradient(90deg,#f7e6bd,#fff7df,#d9b866); }
+    .gift-bow { position: absolute; z-index: 7; top: -25px; left: 50%; width: 64px; height: 30px; transform: translateX(-50%); }
+    .gift-bow::before, .gift-bow::after { position: absolute; top: 2px; width: 31px; height: 24px; content: ''; border: 6px solid #f5e2bc; border-radius: 55% 55% 6px 55%; box-shadow: 0 2px 3px rgba(127,83,60,.13); }
+    .gift-bow::before { left: 1px; transform: rotate(25deg); }
+    .gift-bow::after { right: 1px; transform: rotate(65deg) scaleX(-1); }
+    .gift-knot { position: absolute; z-index: 8; top: 9px; left: 50%; width: 13px; height: 13px; border-radius: 50%; background: #d4af37; transform: translateX(-50%); }
+    .gift-stage.is-open .gift-lid { z-index: 3; left: calc(50% - 43px); transform: translate(-50%,-61px) rotate(-23deg); transition: left .72s cubic-bezier(.2,.8,.2,1),transform .72s cubic-bezier(.2,.8,.2,1),z-index 0s; }
+    .gift-prizes { position: absolute; z-index: 4; inset: 0; pointer-events: none; }
+    .gift-prize { position: absolute; bottom: 133px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 5px; opacity: 0; transform: translateY(35px) scale(.45) rotate(var(--tilt,0deg)); transform-origin: center bottom; }
+    .gift-stage.is-open .gift-prize { opacity: 1; animation: prize-pop .72s cubic-bezier(.15,1.35,.35,1) var(--delay,0s) both,prize-float 2.8s ease-in-out calc(var(--delay,0s) + .72s) infinite; }
+    @keyframes prize-pop { 0% { opacity: 0; transform: translateY(35px) scale(.45) rotate(var(--tilt,0deg)); } 68% { opacity: 1; transform: translateY(-88px) scale(1.08) rotate(var(--tilt,0deg)); } 100% { opacity: 1; transform: translateY(-72px) scale(1) rotate(var(--tilt,0deg)); } }
+    @keyframes prize-float { 50% { translate: 0 -7px; } }
+    .prize-chocolate { left: calc(50% - 158px); --delay: .04s; --tilt: -8deg; }
+    .chocolate-bar { display: grid; width: 61px; height: 68px; grid-template-columns: repeat(3,1fr); gap: 3px; padding: 5px; border: 4px solid #d5aa62; border-radius: 7px; background: linear-gradient(140deg,#8b503b,#4e2e31); box-shadow: 0 5px 9px rgba(90,49,46,.2),inset 0 0 0 1px rgba(255,240,201,.45); }
+    .chocolate-bar i { border: 1px solid rgba(255,217,170,.36); border-radius: 3px; background: linear-gradient(140deg,#a86648,#63373a); box-shadow: inset 1px 1px 2px rgba(255,225,182,.24); }
+    .prize-label { color: #835667; font: 600 .93rem var(--script); white-space: nowrap; }
+    .prize-teddy { left: calc(50% - 57px); --delay: .12s; --tilt: -3deg; }
+    .prize-teddy img { width: 80px; height: 100px; object-fit: contain; }
+    .prize-flowers { left: calc(50% + 34px); --delay: .2s; --tilt: 6deg; }
+    .prize-flowers svg { width: 82px; height: 99px; overflow: visible; filter: drop-shadow(0 5px 3px rgba(86,62,54,.13)); }
+    .prize-heart { left: calc(50% + 126px); --delay: .28s; --tilt: 9deg; }
+    .prize-heart b { color: #d66e87; font: 700 3.2rem/1 var(--sans); text-shadow: 0 4px 10px rgba(175,76,105,.24); }
+    .gift-sparkle { position: absolute; z-index: 3; color: #d4af37; font-size: 1.25rem; opacity: 0; pointer-events: none; }
+    .gift-sparkle.one { top: 25%; left: 21%; }
+    .gift-sparkle.two { top: 17%; right: 22%; font-size: 1.7rem; }
+    .gift-sparkle.three { top: 45%; right: 15%; }
+    .gift-stage.is-open .gift-sparkle { animation: gift-sparkle .95s ease-out both; }
+    .gift-stage.is-open .gift-sparkle.two { animation-delay: .18s; }
+    .gift-stage.is-open .gift-sparkle.three { animation-delay: .3s; }
+    @keyframes gift-sparkle { 0% { opacity: 0; transform: scale(.2) rotate(0); } 35% { opacity: 1; transform: scale(1.2) rotate(45deg); } 100% { opacity: 0; transform: scale(.4) rotate(95deg); } }
+    .gift-note { min-height: 27px; margin: 12px auto 0; color: #8f6675; font: 600 1.25rem var(--script); text-align: center; }
+    @media (max-width: 520px) {
+      .gift-stage { min-height: 340px; }
+      .gift-prize { bottom: 128px; }
+      .prize-chocolate { left: calc(50% - 135px); }
+      .prize-teddy { left: calc(50% - 53px); }
+      .prize-flowers { left: calc(50% + 26px); }
+      .prize-heart { left: calc(50% + 98px); }
+      .chocolate-bar { width: 53px; height: 61px; }
+      .prize-teddy img { width: 72px; height: 91px; }
+      .prize-flowers svg { width: 72px; height: 90px; }
+      .prize-heart b { font-size: 2.7rem; }
+    }
+
+    /* Six photo postcards with gradient-under-image fallbacks. */
+    .polaroid-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px 25px; padding: 7px 10px 18px; }
+    .polaroid { --tilt: 0deg; position: relative; display: flex; height: 100%; min-width: 0; flex-direction: column; padding: 12px 12px 16px; background: #fffdfa; border: 1px solid rgba(212,175,55,.35); box-shadow: 0 13px 25px rgba(99,66,73,.14); transform: rotate(var(--tilt)); transition: transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s; }
+    .polaroid:nth-child(1) { --tilt: -2deg; }
+    .polaroid:nth-child(2) { --tilt: 1.8deg; }
+    .polaroid:nth-child(3) { --tilt: -1.1deg; }
+    .polaroid:nth-child(4) { --tilt: 1.4deg; }
+    .polaroid:nth-child(5) { --tilt: -1.7deg; }
+    .polaroid:nth-child(6) { --tilt: 1.2deg; }
+    .polaroid:hover { z-index: 3; transform: translateY(-8px) rotate(0) scale(1.035); box-shadow: 0 22px 38px rgba(99,66,73,.2); }
+    .washi { position: absolute; z-index: 2; top: -10px; left: 50%; width: 82px; height: 23px; background: repeating-linear-gradient(45deg,rgba(229,190,169,.78) 0 8px,rgba(245,221,198,.83) 8px 16px); opacity: .87; transform: translateX(-50%) rotate(-3deg); clip-path: polygon(4% 0,100% 0,96% 100%,0 100%); }
+    .polaroid:nth-child(even) .washi { transform: translateX(-50%) rotate(4deg); background: repeating-linear-gradient(45deg,rgba(190,195,166,.82) 0 8px,rgba(232,230,205,.86) 8px 16px); }
+    .polaroid-photo { position: relative; height: 225px; flex: 0 0 225px; overflow: hidden; background-position: center; background-size: cover; background-color: #e9cbd0; }
+    .polaroid-photo::before { position: absolute; inset: 0; z-index: 0; content: ''; background: linear-gradient(145deg,#e7b5c2,#b8aa9b 50%,#e9d8bd); }
+    .photo-love::before { background: linear-gradient(145deg,#cdb6a2,#f2d9d4 50%,#a88276); }
+    .photo-help::before { background: linear-gradient(145deg,#b7c8aa,#e8d9c4 52%,#899b85); }
+    .photo-listen::before { background: linear-gradient(145deg,#eab4ad,#d5a5bb 50%,#9a829c); }
+    .photo-guidance::before { background: linear-gradient(145deg,#e7bac8,#f0d7b4 50%,#c6afc8); }
+    .photo-friends::before { background: linear-gradient(145deg,#d8b8cd,#f1d8da 50%,#b5bbc0); }
+    .polaroid-img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; }
+    .polaroid-caption { display: flex; min-height: 2em; align-items: center; justify-content: center; margin: 11px 1px 0; color: #71515d; font: 600 1.72rem/1 var(--script); text-align: center; }
+    .polaroid-story { min-height: 4.65em; margin: 6px 4px 0; color: #8a777d; font: 500 .67rem/1.55 var(--sans); text-align: center; }
+    .sticker-row { display: flex; justify-content: center; gap: 20px; align-items: center; margin: 35px auto 0; color: #a27881; font: 600 1.25rem var(--script); }
+    .sticker-row svg { width: 150px; height: 105px; overflow: visible; }
+    .sticker-row .character { transform-box: fill-box; transform-origin: center bottom; animation: character-bob 2.6s ease-in-out infinite; }
+    .sticker-row .character:nth-of-type(2) { animation-delay: -.7s; }
+    @keyframes character-bob { 50% { transform: translateY(-5px) rotate(2deg); } }
+
+    .letter-section { padding-top: 96px; }
+    .letter-card { position: relative; max-width: 870px; margin: 0 auto; padding: clamp(32px,7vw,70px); overflow: hidden; border: 2px solid rgba(212,175,55,.65); outline: 1px solid rgba(212,175,55,.32); outline-offset: -10px; border-radius: 8px; background: linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,247,239,.86)); box-shadow: 0 22px 55px rgba(107,69,76,.14),inset 0 0 40px rgba(242,218,206,.24); }
+    .letter-card::before { position: absolute; top: -70px; right: -55px; content: '❀'; color: rgba(216,122,147,.22); font-size: 10rem; transform: rotate(18deg); }
+    .letter-card::after { position: absolute; bottom: -72px; left: -40px; content: '❀'; color: rgba(138,155,121,.22); font-size: 9rem; transform: rotate(-20deg); }
+    .letter-heading { position: relative; margin: 0 0 15px; color: #855665; font: italic 800 clamp(2.3rem,5vw,4rem)/1 var(--serif); }
+    .letter-card p { position: relative; max-width: 690px; color: #705f67; font-size: .86rem; line-height: 2; }
+    .signature { position: relative; margin-top: 26px; color: #a25670; font: 700 2.1rem/1 var(--script); }
+    .signature small { display: block; margin-top: 10px; color: #88747b; font: 600 .58rem var(--stamp); letter-spacing: .12em; text-transform: uppercase; }
+    .letter-bear { position: absolute; z-index: 1; right: 31px; bottom: 26px; width: 80px; height: 95px; transform: rotate(6deg); animation: teddy-bob 3.5s ease-in-out infinite; }
+    footer { padding: 45px 20px 28px; color: #8b777d; font: 600 .62rem var(--stamp); letter-spacing: .08em; text-align: center; }
+    footer span { color: var(--rose); }
+
+    .music-toggle { position: fixed; z-index: 10; right: 22px; bottom: 22px; display: flex; gap: 11px; align-items: center; padding: 12px 16px; border: 1px solid rgba(212,175,55,.42); border-radius: 999px; color: #684e59; background: rgba(255,250,246,.87); box-shadow: 0 8px 25px rgba(113,71,81,.16); backdrop-filter: blur(12px); cursor: pointer; transition: transform .2s,border-color .2s; }
+    .music-toggle:hover { transform: translateY(-3px); border-color: var(--rose); }
+    .music-label { font-size: .67rem; font-weight: 700; }
+    .equalizer { display: flex; height: 17px; align-items: center; gap: 3px; }
+    .equalizer i { width: 3px; height: 5px; border-radius: 3px; background: linear-gradient(var(--rose),var(--gold)); }
+    .music-toggle[aria-pressed="true"] .equalizer i { animation: equalize .55s ease-in-out infinite alternate; }
+    .music-toggle[aria-pressed="true"] .equalizer i:nth-child(2) { animation-delay: -.3s; }
+    .music-toggle[aria-pressed="true"] .equalizer i:nth-child(3) { animation-delay: -.15s; }
+    .music-toggle[aria-pressed="true"] .equalizer i:nth-child(4) { animation-delay: -.4s; }
+    @keyframes equalize { to { height: 16px; } }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .72s ease,transform .72s cubic-bezier(.2,.8,.2,1); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .polaroid.reveal { transform: translateY(24px) rotate(var(--tilt)); }
+    .polaroid.reveal.is-visible { transform: rotate(var(--tilt)); }
+    .polaroid.reveal.is-visible:hover { transform: translateY(-8px) rotate(0) scale(1.035); }
+    .petal { position: fixed; z-index: 1; top: -30px; width: 12px; height: 17px; border-radius: 85% 15% 80% 25%; background: linear-gradient(135deg,rgba(237,174,187,.86),rgba(216,122,147,.62)); box-shadow: 0 2px 6px rgba(131,74,88,.13); pointer-events: none; animation: petal-fall linear infinite; }
+    @keyframes petal-fall { 0% { transform: translate3d(0,-5vh,0) rotate(0); opacity: 0; } 12% { opacity: .72; } 88% { opacity: .62; } 100% { transform: translate3d(var(--sway),110vh,0) rotate(510deg); opacity: 0; } }
+    body.intro-active { overflow: hidden; }
+    #confetti-canvas { z-index: 120; }
+    .football-intro { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; overflow: auto; padding: 22px 18px; background: radial-gradient(ellipse at 50% 0%,#fffdf9 0%,#fce4ec 57%,#eadced 100%); opacity: 1; transition: opacity .85s ease,visibility .85s ease; }
+    .football-intro[hidden] { display: none; }
+    .football-intro.is-ending { visibility: hidden; opacity: 0; pointer-events: none; }
+    .intro-content { width: min(950px,100%); text-align: center; }
+    .intro-kicker { margin: 0 0 13px; color: #947282; font: 600 .65rem var(--stamp); letter-spacing: .19em; text-transform: uppercase; }
+    .stadium { --run-distance: clamp(110px,22vw,315px); --shot-distance: clamp(105px,30vw,350px); position: relative; width: 100%; height: clamp(280px,49vh,450px); overflow: hidden; border: 1px solid rgba(212,175,55,.6); border-radius: 23px; background: #dce5d2; box-shadow: 0 25px 65px rgba(119,80,89,.2),inset 0 0 0 7px rgba(255,255,255,.32); isolation: isolate; }
+    .stadium::before { position: absolute; z-index: -2; inset: 0; content: ''; background: linear-gradient(180deg,#f8e8e4 0%,#fff4e9 42%,#c9d6b8 42.5%,#91a982 43%,#8aa078 100%); }
+    .stadium::after { position: absolute; z-index: -1; right: -15%; bottom: -55%; left: -15%; height: 86%; content: ''; border: 2px solid rgba(255,255,240,.42); border-radius: 50%; }
+    .stadium-lights { position: absolute; top: 8%; right: 12%; left: 12%; display: flex; justify-content: space-between; color: #d4af37; font-size: 1.05rem; opacity: .7; }
+    .field-line { position: absolute; bottom: 17%; left: 0; width: 100%; height: 2px; background: rgba(255,255,238,.67); }
+    .center-mark { position: absolute; bottom: 17%; left: 50%; width: 100px; height: 100px; border: 2px solid rgba(255,255,238,.45); border-radius: 50%; transform: translate(-50%,50%); }
+    .goal-net { position: absolute; z-index: 2; right: 7%; bottom: 17%; width: clamp(94px,14vw,142px); height: clamp(112px,22vw,178px); border: 7px solid #fff9ee; border-bottom-width: 5px; background: repeating-linear-gradient(0deg,transparent 0 12px,rgba(255,255,245,.75) 12px 13px),repeating-linear-gradient(90deg,transparent 0 12px,rgba(255,255,245,.75) 12px 13px),rgba(225,237,211,.25); box-shadow: 4px 5px 0 rgba(87,112,77,.18); transform: perspective(200px) rotateY(-8deg); }
+    .goal-net::before { position: absolute; top: -10px; left: -8px; width: calc(100% + 16px); height: 8px; content: ''; border-radius: 4px; background: #fff9ee; }
+    .goal-net::after { position: absolute; right: -11px; bottom: -5px; width: 8px; height: calc(100% + 4px); content: ''; border-radius: 4px; background: #fff9ee; }
+    .goal-word { position: absolute; z-index: 7; top: 17%; left: 50%; margin: 0; color: #c56079; font: italic 800 clamp(3rem,9vw,6.8rem)/.9 var(--serif); letter-spacing: .05em; text-shadow: 0 5px 0 rgba(255,255,255,.85),0 10px 24px rgba(147,75,95,.24); opacity: 0; transform: translate(-50%,-20px) scale(.5) rotate(-8deg); white-space: nowrap; }
+    .stadium.goal-scored .goal-word { animation: goal-pop .9s cubic-bezier(.16,1.3,.4,1) forwards; }
+    @keyframes goal-pop { to { opacity: 1; transform: translate(-50%,0) scale(1) rotate(-5deg); } }
+    .runner { position: absolute; z-index: 5; bottom: 14%; left: 8%; width: clamp(70px,10vw,104px); transform-origin: 50% 100%; }
+    .runner-svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 5px 2px rgba(71,79,63,.18)); }
+    .runner .leg { transform-box: view-box; transform-origin: 52px 88px; }
+    .stadium.running .runner { animation: player-approach 3.4s cubic-bezier(.2,.8,.25,1) forwards; }
+    .stadium.running .leg-back { animation: run-leg .42s ease-in-out infinite alternate; }
+    .stadium.running .kick-leg { animation: run-leg .42s ease-in-out -.42s infinite alternate; }
+    .stadium.kicking .runner { animation-play-state: paused; }
+    .stadium.kicking .kick-leg { animation: kick-leg .68s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes player-approach { 0% { transform: translateX(0); } 75% { transform: translateX(var(--run-distance)); } 88% { transform: translateX(var(--run-distance)) rotate(-8deg); } 100% { transform: translateX(var(--run-distance)); } }
+    @keyframes run-leg { to { transform: rotate(22deg); } }
+    @keyframes kick-leg { 0% { transform: rotate(0); } 48% { transform: rotate(-48deg); } 100% { transform: rotate(12deg); } }
+    .football { position: absolute; z-index: 4; bottom: 17%; left: 48%; width: clamp(30px,5vw,47px); aspect-ratio: 1; border: 2px solid #766b64; border-radius: 50%; background: radial-gradient(circle at 34% 26%,#fff 0 43%,#e9dfd2 72%,#cfc4b7 100%); box-shadow: 0 5px 6px rgba(58,62,47,.23); }
+    .football::before { position: absolute; inset: 27%; content: ''; background: #655b5a; clip-path: polygon(50% 0,95% 35%,77% 90%,23% 90%,5% 35%); }
+    .football::after { position: absolute; inset: 2px; content: ''; border: 1px solid rgba(99,87,83,.56); border-radius: 50%; clip-path: polygon(0 20%,100% 20%,100% 80%,0 80%); }
+    .stadium.kicking .football { animation: ball-shot 1.4s cubic-bezier(.25,.68,.22,1) forwards; }
+    @keyframes ball-shot { 0% { transform: translate(0,0) rotate(0) scale(1); } 38% { transform: translate(14vw,-105px) rotate(420deg) scale(1.05); } 70% { transform: translate(22vw,-55px) rotate(760deg) scale(.95); } 100% { transform: translate(var(--shot-distance),-3px) rotate(1080deg) scale(.82); } }
+    .intro-message { min-height: 110px; margin: 20px auto 0; }
+    .intro-title { max-width: 900px; margin: 0 auto; color: #7e4f60; font: italic 800 clamp(2.2rem,6.5vw,4.7rem)/1.02 var(--serif); letter-spacing: -.035em; text-shadow: 0 2px 15px rgba(255,255,255,.85); }
+    .intro-letter { display: inline-block; opacity: 0; transform: translateY(15px) rotate(5deg) scale(.9); animation: letter-arrive .32s cubic-bezier(.2,.8,.2,1) forwards; }
+    @keyframes letter-arrive { to { opacity: 1; transform: none; } }
+    .intro-signoff { margin: 8px 0 0; color: #9c7380; font: 600 1.45rem var(--script); opacity: 0; transform: translateY(8px); transition: opacity .45s,transform .45s; }
+    .intro-signoff.is-visible { opacity: 1; transform: none; }
+    .skip-intro { position: absolute; right: 18px; bottom: 17px; padding: 9px 13px; border: 1px solid rgba(125,87,98,.24); border-radius: 999px; color: #755c65; background: rgba(255,255,255,.64); font-size: .68rem; font-weight: 600; cursor: pointer; }
+    .skip-intro:hover { border-color: var(--rose); background: white; }
+    .stadium-sound-toggle { position: absolute; z-index: 20; bottom: 17px; left: 18px; display: inline-flex; gap: 8px; align-items: center; padding: 9px 13px; border: 1px solid rgba(241,224,177,.35); border-radius: 999px; color: #f5ebd4; background: rgba(15,27,29,.76); font-size: .65rem; font-weight: 600; cursor: pointer; backdrop-filter: blur(8px); transition: background .2s,border-color .2s,transform .2s; }
+    .stadium-sound-toggle:hover { transform: translateY(-2px); border-color: rgba(241,224,177,.75); background: rgba(27,44,43,.9); }
+    .stadium-sound-toggle[aria-pressed="true"] { border-color: rgba(241,224,177,.78); color: #fff4c9; }
+    .sound-icon { font-size: .95rem; line-height: 1; }
+    @media (max-width: 560px) {
+      .football-intro { padding: 18px 13px 62px; }
+      .intro-kicker { font-size: .55rem; }
+      .stadium { height: clamp(255px,42vh,355px); }
+      .stadium-lights { right: 10%; left: 10%; }
+      .goal-net { right: 5%; }
+      .runner { left: 5%; }
+      .stadium { --run-distance: clamp(115px,25vw,190px); --shot-distance: clamp(108px,30vw,170px); }
+      .goal-word { top: 16%; }
+      .intro-message { min-height: 104px; margin-top: 17px; }
+      .intro-title { font-size: clamp(2rem,9vw,3.3rem); }
+      .intro-signoff { font-size: 1.2rem; }
+      .skip-intro { right: 12px; bottom: 10px; }
+      .stadium-sound-toggle { left: 12px; bottom: 10px; padding: 8px 10px; font-size: .59rem; }
+      .wish-form { gap: 7px; }
+      .wish-input { flex-basis: 100%; }
+    }
+    /* Calendar reveal and birthday balloon finale, after the football goal. */
+    .football-intro { overflow: hidden; background: radial-gradient(ellipse at 50% -10%,#294344,#10191d 72%); }
+    .stadium { border-color: rgba(235,211,137,.6); background: #244b3e; box-shadow: 0 28px 80px rgba(0,0,0,.4),inset 0 0 0 7px rgba(255,255,255,.035); }
+    .stadium::before { background: linear-gradient(180deg,#1d3035 0%,#263d3d 39%,#315b46 40%,#214f3a 100%); }
+    .stadium::after { border-color: rgba(246,239,212,.32); }
+    .stadium-lights { color: #f0d98f; text-shadow: 0 0 17px rgba(255,231,157,.9); }
+    .stadium-title { margin: 0 0 16px; color: #fff9eb; font: 700 clamp(1.6rem,4vw,2.65rem)/1 var(--stamp); letter-spacing: .12em; text-shadow: 0 3px 20px rgba(0,0,0,.32); }
+    .stadium-caption { min-height: 1.4em; margin: 15px 0 0; color: #eadfbd; font: 600 1.3rem var(--script); }
+    .scoreboard { position: absolute; z-index: 8; top: 16%; left: 50%; display: flex; gap: clamp(7px,2vw,16px); align-items: center; padding: 9px 14px; border: 1px solid rgba(241,224,177,.35); border-radius: 8px; color: #e8ddb9; background: rgba(13,25,26,.76); box-shadow: 0 8px 22px rgba(0,0,0,.2); font: 600 .55rem var(--stamp); letter-spacing: .11em; transform: translateX(-50%); white-space: nowrap; }
+    .scoreboard strong { color: #fff7dd; font: 700 1rem var(--sans); }
+    .scoreboard .score-separator { color: #d7bf79; }
+    .stadium.running { animation: stadium-push 3.7s cubic-bezier(.2,.8,.25,1) forwards; }
+    .stadium.is-closing { animation: stadium-fade .52s cubic-bezier(.2,.8,.2,1) forwards; }
+    @keyframes stadium-push { to { transform: scale(1.045); } }
+    @keyframes stadium-fade { to { opacity: 0; transform: scale(1.1); filter: blur(4px); } }
+    .runner::after { position: absolute; bottom: 13%; left: -48%; width: 52%; height: 24px; content: ''; background: linear-gradient(90deg,transparent,rgba(248,238,200,.38)); filter: blur(7px); opacity: 0; pointer-events: none; }
+    .stadium.running .runner::after { animation: player-trail .62s ease-in-out infinite alternate; }
+    @keyframes player-trail { to { opacity: .8; transform: translateX(-8px) scaleX(.55); } }
+    .light-sweep { position: absolute; z-index: 6; inset: 0; background: linear-gradient(110deg,transparent 15%,rgba(255,245,197,.02) 34%,rgba(255,245,197,.19) 49%,rgba(255,255,255,.07) 52%,transparent 69%); opacity: 0; transform: translateX(-80%); pointer-events: none; }
+    .stadium.running .light-sweep { animation: light-wash 3.6s ease-in-out forwards; }
+    @keyframes light-wash { 12% { opacity: 1; } 85% { opacity: .65; } 100% { opacity: 0; transform: translateX(80%); } }
+    .goal-burst { position: absolute; z-index: 6; inset: 0; background: radial-gradient(ellipse at 86% 54%,rgba(255,230,142,.58),rgba(255,221,120,.16) 19%,transparent 53%); opacity: 0; pointer-events: none; }
+    .stadium.goal-scored .goal-burst { animation: goal-flash .85s ease-out both; }
+    @keyframes goal-flash { 22% { opacity: 1; } 100% { opacity: 0; transform: scale(1.12); } }
+    .stadium.goal-scored .goal-net { animation: net-ripple .65s ease-out 2; }
+    @keyframes net-ripple { 25% { filter: brightness(1.8); transform: perspective(200px) rotateY(-8deg) scale(1.05,.96) skewX(-2deg); } 55% { transform: perspective(200px) rotateY(-8deg) scale(.98,1.03) skewX(2deg); } 100% { filter: none; transform: perspective(200px) rotateY(-8deg) scale(1); } }
+    .scoreboard.is-scored #score-home { animation: score-flip .82s cubic-bezier(.16,1.2,.35,1) both; }
+    @keyframes score-flip { 0% { opacity: .2; transform: rotateX(90deg) scale(.7); } 100% { opacity: 1; transform: rotateX(0) scale(1); } }
+    .football-intro.show-calendar::before { position: absolute; z-index: 2; inset: 0; content: ''; background: linear-gradient(105deg,transparent 15%,rgba(255,248,227,.22) 42%,rgba(255,255,255,.82) 50%,rgba(255,248,227,.24) 56%,transparent 82%); transform: translateX(-110%); pointer-events: none; animation: stadium-to-calendar 1.05s ease-in-out forwards; }
+    @keyframes stadium-to-calendar { to { transform: translateX(110%); } }
+    .goal-net { border-color: #f4eedc; background: repeating-linear-gradient(0deg,transparent 0 12px,rgba(244,238,220,.5) 12px 13px),repeating-linear-gradient(90deg,transparent 0 12px,rgba(244,238,220,.5) 12px 13px),rgba(225,237,211,.08); box-shadow: 0 0 25px rgba(255,240,190,.18); }
+    .goal-net::before,.goal-net::after { background: #f4eedc; }
+    .goal-word { color: #f1d67e; text-shadow: 0 4px 0 rgba(26,37,35,.7),0 0 36px rgba(241,214,126,.38); }
+    .intro-kicker { color: #e4ce8d; }
+    .intro-title { color: #fff8eb; text-shadow: 0 2px 18px rgba(255,255,255,.15); }
+    .intro-signoff { color: #e7d8b8; }
+    .skip-intro { z-index: 20; border-color: rgba(241,224,177,.35); color: #f5ebd4; background: rgba(15,27,29,.72); }
+    .year-content { position: absolute; z-index: 3; top: 50%; left: 50%; width: min(660px,calc(100% - 34px)); text-align: center; opacity: 0; visibility: hidden; transform: translate(-50%,-48%) scale(.94); transition: opacity .65s ease,transform .65s ease,visibility .65s; }
+    .football-intro.show-calendar .intro-content { opacity: 0; visibility: hidden; transform: scale(.94); transition: opacity .55s ease,transform .55s ease,visibility .55s; }
+    .football-intro.show-calendar .stadium-sound-toggle { opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+    .football-intro.show-calendar .year-content { opacity: 1; visibility: visible; transform: translate(-50%,-50%) scale(1); }
+    .football-intro.show-birthday .year-content { opacity: 0; visibility: hidden; transform: translate(-50%,-50%) scale(1.12); }
+    .year-kicker { margin: 0 0 8px; color: #f0d58b; font: 600 .65rem var(--stamp); letter-spacing: .2em; text-transform: uppercase; }
+    .year-heading { margin: 0 0 16px; color: #fff8ed; font: italic 800 clamp(1.7rem,5vw,3rem)/1.05 var(--serif); }
+    .date-calendar { width: min(440px,100%); margin: 0 auto; padding: clamp(17px,4vw,27px); border: 1px solid rgba(212,175,55,.66); border-radius: 20px; background: rgba(255,252,247,.96); box-shadow: 0 25px 70px rgba(0,0,0,.3),inset 0 0 0 5px rgba(255,255,255,.58); transform-origin: center; }
+    .month-count { color: #a56d79; font: 600 .6rem var(--stamp); letter-spacing: .16em; text-transform: uppercase; }
+    .month-name { margin: 7px 0 12px; color: #794e5e; font: italic 800 clamp(2.6rem,9vw,4.6rem)/1 var(--serif); }
+    .month-name.is-changing { animation: month-flip .36s ease both; }
+    @keyframes month-flip { 50% { opacity: .2; transform: translateY(-7px) scale(.93); } }
+    .calendar-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 3px; }
+    .calendar-grid span { display: grid; min-height: clamp(26px,5vh,37px); place-items: center; border-radius: 50%; color: #746670; font-size: clamp(.72rem,2.4vw,.9rem); }
+    .calendar-grid .weekday { min-height: 21px; color: #ad8791; font: 600 .54rem var(--stamp); }
+    .calendar-grid .blank { visibility: hidden; }
+    .calendar-grid .birthday-date { color: white; background: linear-gradient(135deg,#d87a93,#a95773); box-shadow: 0 4px 12px rgba(166,84,108,.4); font-weight: 700; animation: date-mark .9s cubic-bezier(.16,1.35,.4,1) both; }
+    @keyframes date-mark { 0% { transform: scale(.2) rotate(-30deg); } 75% { transform: scale(1.25) rotate(7deg); } 100% { transform: scale(1) rotate(0); } }
+    .date-caption { min-height: 1.4em; margin: 10px 0 0; color: #a56d79; font: 600 1.18rem var(--script); }
+    .date-calendar.is-zooming { animation: calendar-zoom 1.15s cubic-bezier(.2,.8,.2,1) forwards; }
+    @keyframes calendar-zoom { to { opacity: 0; transform: scale(2.2); filter: blur(5px); } }
+    .birthday-celebration { position: absolute; z-index: 4; inset: 0; display: grid; place-items: center; overflow: hidden; padding: 25px; background: radial-gradient(ellipse at 50% 45%,#725069 0%,#392d42 52%,#20212f 100%); opacity: 0; visibility: hidden; transition: opacity .55s ease,visibility .55s; }
+    .football-intro.show-birthday .birthday-celebration { opacity: 1; visibility: visible; }
+    .birthday-balloon-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .birthday-balloon { position: absolute; bottom: -180px; left: var(--left); width: var(--size); height: calc(var(--size) * 1.22); border-radius: 52% 48% 48% 52% / 42% 42% 58% 58%; background: radial-gradient(ellipse at 30% 23%,rgba(255,255,255,.88) 0 4%,transparent 18%),linear-gradient(135deg,rgba(255,255,255,.28),transparent 42%),var(--balloon); box-shadow: inset -8px -10px 15px rgba(75,38,70,.15),0 10px 25px rgba(0,0,0,.18); opacity: 0; }
+    .birthday-balloon::before { position: absolute; bottom: -7px; left: 50%; content: ''; border: 6px solid transparent; border-top-color: var(--balloon); transform: translateX(-50%); }
+    .birthday-balloon::after { position: absolute; top: calc(100% + 4px); left: 50%; width: 1px; height: clamp(70px,17vh,155px); content: ''; background: rgba(255,250,242,.5); transform: translateX(-50%); }
+    .birthday-balloon-layer.is-rising .birthday-balloon { animation: balloon-rise var(--duration) linear var(--delay) both; }
+    @keyframes balloon-rise { 0% { opacity: 0; transform: translate3d(0,0,0) rotate(-8deg); } 10% { opacity: .96; } 50% { transform: translate3d(var(--sway),-58vh,0) rotate(9deg); } 100% { opacity: .92; transform: translate3d(calc(var(--sway) * -1),-145vh,0) rotate(-9deg); } }
+    .birthday-message { position: relative; z-index: 2; width: min(950px,100%); text-align: center; opacity: 0; transform: scale(.5); }
+    .football-intro.show-birthday .birthday-message { animation: birthday-pop 1.1s cubic-bezier(.16,1.3,.35,1) .18s forwards; }
+    .birthday-message h1 { margin: 0; color: #fff7eb; font: italic 800 clamp(2.8rem,10vw,7rem)/.95 var(--serif); letter-spacing: -.05em; text-shadow: 0 5px 0 rgba(24,22,34,.36),0 0 36px rgba(255,226,164,.3); }
+    .birthday-message p { margin: 16px 0 0; color: #f0d58b; font: 600 clamp(1.35rem,4vw,2rem) var(--script); }
+    @keyframes birthday-pop { 65% { opacity: 1; transform: scale(1.08); } 100% { opacity: 1; transform: scale(1); } }
+    @media (max-width: 560px) {
+      .year-content { top: 48%; width: calc(100% - 26px); }
+      .year-heading { margin-bottom: 10px; }
+      .date-calendar { padding: 16px 13px; }
+      .month-name { margin-bottom: 8px; }
+      .calendar-grid { gap: 1px; }
+      .calendar-grid span { min-height: 27px; }
+      .date-caption { margin-top: 6px; }
+      .intro-message { margin-top: 12px; }
+    }
+    @media (max-height: 690px) {
+      .year-kicker { margin-bottom: 4px; }
+      .year-heading { margin-bottom: 8px; }
+      .date-calendar { padding-block: 12px; }
+      .month-name { margin-block: 4px 6px; }
+      .calendar-grid span { min-height: 23px; }
+      .date-caption { margin-top: 5px; }
+    }
+    @media (max-width: 800px) {
+      .wrap { width: min(100% - 36px,600px); }
+      .section { padding-top: 68px; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 12px; }
+      .cake-section { padding-top: 32px; }
+      .cake-card { min-height: 495px; }
+      .polaroid-grid { grid-template-columns: repeat(2,1fr); gap: 28px 18px; }
+      .polaroid-photo { height: 220px; flex-basis: 220px; }
+      .sticker-row { gap: 10px; }
+      .sticker-row svg { width: 128px; }
+    }
+    @media (max-width: 520px) {
+      .opening { padding-inline: 16px; }
+      .postcard { min-height: 455px; }
+      .postcard-face { padding: 29px 25px; }
+      .postmark { top: 25px; right: 24px; width: 73px; height: 86px; font-size: .45rem; }
+      .postcard-title { max-width: 260px; margin-top: 45px; font-size: 2.55rem; }
+      .seal-button { right: 20px; bottom: 20px; width: 98px; height: 98px; font-size: .45rem; }
+      .postcard-roses { left: 22px; bottom: 25px; font-size: 1rem; }
+      .floating-bear { width: 58px; height: 68px; }
+      .bear-left { left: 2%; bottom: 3%; }
+      .bear-right { right: 3%; top: 5%; }
+      .welcome-title { font-size: clamp(2.5rem,13vw,3.8rem); }
+      .cake-card { min-height: 475px; padding: 112px 12px 30px; }
+      .cake-stage { transform: none; margin-top: 0; }
+      .cake-sticker { left: 1%; bottom: 37px; width: 60px; }
+      .cake-flower { right: 2%; bottom: 38px; font-size: 2.2rem; }
+      .polaroid-grid { gap: 23px 13px; padding-inline: 2px; }
+      .polaroid { padding: 8px 8px 12px; }
+      .polaroid-photo { height: 157px; flex-basis: 157px; }
+      .polaroid-caption { font-size: 1.45rem; }
+      .polaroid-story { min-height: 5.2em; font-size: .59rem; }
+      .washi { width: 65px; height: 19px; }
+      .sticker-row { font-size: 1rem; }
+      .sticker-row svg { width: 108px; height: 84px; }
+      .letter-card { padding: 36px 25px 100px; }
+      .letter-card p { font-size: .79rem; }
+      .letter-bear { right: 23px; bottom: 14px; width: 60px; height: 70px; }
+      .music-toggle { right: 13px; bottom: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* Refined opening sequence: keep the sports moment in the scrapbook palette. */
+    .football-intro {
+      background:
+        radial-gradient(ellipse at 12% 12%,rgba(252,228,236,.88),transparent 34%),
+        radial-gradient(ellipse at 92% 84%,rgba(222,231,211,.78),transparent 36%),
+        linear-gradient(145deg,#fffaf5 0%,#fdf6f0 54%,#f7eef0 100%);
+    }
+    .football-intro::after {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      content: '';
+      background-image: radial-gradient(rgba(141,94,105,.09) .7px,transparent .7px);
+      background-size: 15px 15px;
+      pointer-events: none;
+    }
+    .intro-content { position: relative; z-index: 1; }
+    .intro-kicker { color: #a56d79; }
+    .stadium-title {
+      color: #604753;
+      letter-spacing: .075em;
+      text-shadow: 0 2px 0 rgba(255,255,255,.9),0 8px 22px rgba(111,70,82,.12);
+    }
+    .stadium {
+      border-color: rgba(212,175,55,.52);
+      border-radius: 20px;
+      background: #dce5d2;
+      box-shadow: 0 24px 58px rgba(111,70,82,.16),inset 0 0 0 7px rgba(255,255,255,.42);
+    }
+    .stadium::before {
+      background: linear-gradient(180deg,#f9e9e6 0%,#fff5ed 39%,#cbd8bd 40%,#91a982 43%,#819b73 100%);
+    }
+    .stadium::after { border-color: rgba(255,255,240,.55); }
+    .stadium-lights { color: #c59b3d; text-shadow: 0 0 14px rgba(255,241,190,.9); }
+    .scoreboard {
+      border-color: rgba(212,175,55,.48);
+      color: #806b70;
+      background: rgba(255,250,242,.9);
+      box-shadow: 0 8px 22px rgba(66,57,51,.13),inset 0 1px 0 white;
+    }
+    .scoreboard strong { color: #805264; }
+    .scoreboard .score-separator { color: #c19b4f; }
+    .goal-net {
+      border-color: #fffaf0;
+      background: repeating-linear-gradient(0deg,transparent 0 12px,rgba(255,250,240,.75) 12px 13px),repeating-linear-gradient(90deg,transparent 0 12px,rgba(255,250,240,.75) 12px 13px),rgba(225,237,211,.2);
+      box-shadow: 0 0 22px rgba(255,248,220,.25);
+    }
+    .goal-net::before,.goal-net::after { background: #fffaf0; }
+    .goal-word {
+      color: #b7657d;
+      text-shadow: 0 4px 0 rgba(255,255,255,.9),0 10px 24px rgba(147,75,95,.22);
+    }
+    .stadium-caption { color: #806c77; }
+    .intro-title { color: #7e4f60; text-shadow: 0 2px 15px rgba(255,255,255,.85); }
+    .intro-signoff { color: #9c7380; }
+    .skip-intro {
+      border-color: rgba(150,88,107,.24);
+      color: #755c65;
+      background: rgba(255,250,246,.86);
+      box-shadow: 0 5px 16px rgba(111,70,82,.08);
+    }
+    .stadium-sound-toggle {
+      border-color: rgba(150,88,107,.23);
+      color: #755c65;
+      background: rgba(255,250,246,.9);
+      box-shadow: 0 5px 16px rgba(111,70,82,.08);
+    }
+    .stadium-sound-toggle:hover { border-color: rgba(166,84,108,.55); background: #fff; }
+    .stadium-sound-toggle[aria-pressed="true"] { border-color: rgba(166,84,108,.5); color: #9b536b; }
+    .football-intro.show-calendar::before {
+      background: linear-gradient(105deg,transparent 15%,rgba(255,255,255,.24) 42%,rgba(255,255,255,.8) 50%,rgba(255,248,227,.32) 56%,transparent 82%);
+    }
+    .year-kicker { color: #bd9660; }
+    .year-heading { color: #fff8f1; text-shadow: 0 2px 16px rgba(82,54,66,.2); }
+    .date-calendar {
+      position: relative;
+      overflow: hidden;
+      border-color: rgba(212,175,55,.62);
+      border-radius: 17px;
+      background: linear-gradient(145deg,rgba(255,255,255,.99),rgba(255,248,242,.97));
+      box-shadow: 0 25px 65px rgba(74,54,61,.2),inset 0 0 0 5px rgba(255,255,255,.72);
+    }
+    .date-calendar::before {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 6px;
+      content: '';
+      background: linear-gradient(90deg,#d87a93,#d4af37 48%,#8a9b79);
+    }
+    .month-count,.month-name,.calendar-grid,.date-caption { position: relative; }
+    .month-count { color: #9b7180; }
+    .month-name { color: #724e5b; }
+    .calendar-grid { gap: 4px; }
+    .calendar-grid span {
+      color: #685963;
+      animation: calendar-cell-in .24s ease both;
+    }
+    .calendar-grid .weekday {
+      color: #a27881;
+      animation: none;
+    }
+    .calendar-grid .blank { animation: none; }
+    .calendar-grid .birthday-date {
+      color: white;
+      background: linear-gradient(145deg,#d87a93,#a95773);
+      box-shadow: 0 4px 12px rgba(166,84,108,.32),inset 0 1px 0 rgba(255,255,255,.4);
+    }
+    .date-caption { color: #a56d79; }
+    @keyframes calendar-cell-in {
+      from { opacity: 0; transform: translateY(3px) scale(.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .birthday-celebration { background: radial-gradient(ellipse at 50% 45%,#966c7d 0%,#624554 54%,#493843 100%); }
+    .birthday-message h1 { text-shadow: 0 4px 0 rgba(73,56,67,.3),0 0 36px rgba(255,226,164,.28); }
+    @media (prefers-reduced-motion: reduce) {
+      .calendar-grid span { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient rose" aria-hidden="true"></div><div class="ambient lavender" aria-hidden="true"></div><div class="ambient sage" aria-hidden="true"></div>
+  <canvas id="sparkle-canvas" aria-hidden="true"></canvas><canvas id="snow-canvas" aria-hidden="true"></canvas><canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div id="wish-star-layer" aria-hidden="true"></div>
+  <section class="football-intro" id="football-intro" role="dialog" aria-modal="true" aria-label="Birthday football surprise">
+    <div class="intro-content">
+      <p class="intro-kicker">The Birthday Cup Final · December 17</p>
+      <h1 class="stadium-title">ONE PERFECT SHOT.</h1>
+      <div class="stadium" id="stadium" aria-label="A football player runs up and scores a goal">
+        <div class="stadium-lights" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span></div>
+        <div class="scoreboard" id="scoreboard" aria-label="Sister FC zero, ordinary day zero"><span>SIS FC</span><strong id="score-home">00</strong><span class="score-separator">—</span><strong>00</strong><span>ORDINARY DAY</span></div>
+        <div class="field-line" aria-hidden="true"></div><div class="center-mark" aria-hidden="true"></div>
+        <div class="goal-net" aria-hidden="true"></div>
+        <div class="light-sweep" aria-hidden="true"></div>
+        <div class="runner" aria-hidden="true">
+          <svg class="runner-svg" viewBox="0 0 110 160">
+            <path d="M39 42Q53 34 68 45L77 89Q56 99 32 88Z" fill="#d5bc71" stroke="#f2ead0" stroke-width="2"/>
+            <path d="M43 49 26 66 18 86" fill="none" stroke="#d7a47f" stroke-width="10" stroke-linecap="round"/>
+            <path d="M66 49 82 62 91 47" fill="none" stroke="#d7a47f" stroke-width="10" stroke-linecap="round"/>
+            <path d="M38 85 34 99 67 99 64 87Z" fill="#283c3b" stroke="#f2ead0" stroke-width="2"/>
+            <path class="leg leg-back" d="M42 96Q34 113 24 126L13 137" fill="none" stroke="#d7a47f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="leg kick-leg" d="M61 96Q70 110 77 124L92 128" fill="none" stroke="#d7a47f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 138 22 137 25 144 6 146Z" fill="#fff7ed" stroke="#665764" stroke-width="2"/>
+            <path d="M88 128 102 125 107 131 92 137Z" fill="#fff7ed" stroke="#665764" stroke-width="2"/>
+            <circle cx="54" cy="25" r="18" fill="#e8b993" stroke="#76525e" stroke-width="2"/>
+            <path d="M36 24Q37 2 58 6 73 8 72 26L64 17Q51 26 37 22Z" fill="#34413d"/>
+            <circle cx="48" cy="27" r="1.7" fill="#493843"/><circle cx="61" cy="27" r="1.7" fill="#493843"/>
+            <path d="M49 35q5 4 10 0" fill="none" stroke="#9b5b67" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="football" aria-label="Football"></div>
+        <div class="goal-burst" aria-hidden="true"></div>
+        <p class="goal-word" id="goal-word" aria-live="assertive">GOAL!</p>
+      </div>
+      <p class="stadium-caption" id="stadium-caption" aria-live="polite">The crowd is ready. This one's for you.</p>
+    </div>
+    <div class="year-content" id="year-content" aria-live="polite">
+      <p class="year-kicker">A whole year of wonderful memories</p>
+      <h2 class="year-heading">Every month brings us closer to your day…</h2>
+      <div class="date-calendar" id="date-calendar">
+        <div class="month-count" id="month-count">Month 1 of 12</div>
+        <h3 class="month-name" id="month-name">January</h3>
+        <div class="calendar-grid" id="calendar-grid" aria-label="January calendar"></div>
+        <p class="date-caption" id="date-caption">A year full of lovely moments</p>
+      </div>
+    </div>
+    <div class="birthday-celebration" id="birthday-celebration" aria-hidden="true">
+      <div class="birthday-balloon-layer" id="birthday-balloon-layer"></div>
+      <div class="birthday-message">
+        <h1>Happy Birthday!</h1>
+        <p>December 17 is all about you ✨</p>
+      </div>
+    </div>
+    <button class="skip-intro" id="skip-intro" type="button">Skip animation ↗</button>
+    <button class="stadium-sound-toggle" id="stadium-sound-toggle" type="button" aria-pressed="false" aria-label="Enable stadium sound">
+      <span class="sound-icon" aria-hidden="true">🔇</span><span class="sound-label">Sound off · tap to enable</span>
+    </button>
+  </section>
+  <div class="page">
+    <section class="opening" id="opening" aria-label="Birthday postcard">
+      <span class="twinkle t1" aria-hidden="true">✧</span><span class="twinkle t2" aria-hidden="true">✦</span><span class="twinkle t3" aria-hidden="true">✧</span>
+      <svg class="floating-bear bear-left" viewBox="0 0 100 112" role="img" aria-label="A little teddy bear"><g stroke="#956f68" stroke-width="2"><circle cx="25" cy="24" r="13" fill="#d5ad91"/><circle cx="75" cy="24" r="13" fill="#d5ad91"/><ellipse cx="50" cy="59" rx="33" ry="34" fill="#e3c2a8"/><ellipse cx="50" cy="96" rx="24" ry="12" fill="#d7b296"/><ellipse cx="18" cy="72" rx="10" ry="18" fill="#e3c2a8"/><ellipse cx="82" cy="72" rx="10" ry="18" fill="#e3c2a8"/><ellipse cx="50" cy="64" rx="17" ry="13" fill="#f5e2d2"/><circle cx="39" cy="52" r="2.5" fill="#493843"/><circle cx="61" cy="52" r="2.5" fill="#493843"/><ellipse cx="50" cy="60" rx="4" ry="3" fill="#9a6670"/></g><path d="M43 69q7 6 14 0" fill="none" stroke="#9a6670" stroke-width="2" stroke-linecap="round"/><path d="M40 77l10 8 10-8-4 14H44z" fill="#d87a93"/><circle cx="50" cy="84" r="2.5" fill="#d4af37"/></svg>
+      <svg class="floating-bear bear-right" viewBox="0 0 100 112" role="img" aria-label="A teddy bear holding a flower"><g stroke="#956f68" stroke-width="2"><circle cx="25" cy="24" r="13" fill="#e1c4a4"/><circle cx="75" cy="24" r="13" fill="#e1c4a4"/><ellipse cx="50" cy="59" rx="33" ry="34" fill="#edd3b6"/><ellipse cx="50" cy="96" rx="24" ry="12" fill="#ddc09e"/><ellipse cx="18" cy="72" rx="10" ry="18" fill="#edd3b6"/><ellipse cx="82" cy="72" rx="10" ry="18" fill="#edd3b6"/><ellipse cx="50" cy="64" rx="17" ry="13" fill="#fbebd9"/><circle cx="39" cy="52" r="2.5" fill="#493843"/><circle cx="61" cy="52" r="2.5" fill="#493843"/><ellipse cx="50" cy="60" rx="4" ry="3" fill="#9a6670"/></g><path d="M43 69q7 6 14 0" fill="none" stroke="#9a6670" stroke-width="2" stroke-linecap="round"/><path d="M40 77l10 8 10-8-4 14H44z" fill="#8a9b79"/><circle cx="50" cy="84" r="2.5" fill="#d4af37"/><path d="M81 42v19m0-14c-10-12-19 0 0 5 10-14 19-2 0 5" fill="none" stroke="#8a9b79" stroke-width="2"/><g fill="#d87a93"><ellipse cx="81" cy="30" rx="4" ry="7"/><ellipse cx="88" cy="36" rx="4" ry="7" transform="rotate(70 88 36)"/><ellipse cx="74" cy="36" rx="4" ry="7" transform="rotate(-70 74 36)"/><circle cx="81" cy="36" r="3" fill="#d4af37"/></g></svg>
+      <div class="postcard-wrap">
+        <div class="postcard" id="postcard">
+          <article class="postcard-face postcard-front">
+            <div class="postcard-topline">A little note from home · Est. forever</div>
+            <div class="postmark"><span>✿</span>POST<br>HAPPY MAIL<br>✦ ALWAYS ✦</div>
+            <h1 class="postcard-title">A special delivery for my elder sister</h1>
+            <p class="postcard-note">There’s someone wonderful to celebrate…</p>
+            <div class="front-hint"><span>✧</span> A birthday surprise awaits inside</div>
+            <div class="postcard-roses" aria-hidden="true">✿ ❀ ✿</div>
+            <button class="seal-button" id="open-postcard" type="button" aria-label="Open the birthday postcard">SPECIAL DELIVERY<br>FOR MY ELDER SISTER<br><br>TAP TO OPEN<br>✿</button>
+          </article>
+          <article class="postcard-face postcard-back" aria-live="polite">
+            <div class="postcard-topline">The very best day for the very best sister</div>
+            <h2 class="welcome-title" id="welcome-title">Happy Birthday,<br>[Sister's Name]!</h2>
+            <p class="welcome-sub">To the best big sister in the whole wide world</p>
+            <a class="scroll-button" href="#cake-surprise">Open your birthday surprise <span>↓</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <main class="wrap">
+      <section class="section cake-section reveal" id="cake-surprise" aria-labelledby="cake-title">
+        <div class="section-heading"><div><div class="kicker">Step one · Send a wish to the stars</div><h2 id="cake-title">A little slice of birthday magic.</h2></div><p>Send your wish skyward, then blow out every candle and claim the first slice.</p></div>
+        <div class="cake-card glass">
+          <h3 class="cake-title">A cake as lovely as you</h3>
+          <p class="cake-prompt" id="cake-prompt">Write your birthday wish and send it to the stars first.</p>
+          <form class="wish-form" id="birthday-wish-form">
+            <label class="visually-hidden" for="birthday-wish">Your birthday wish</label>
+            <input class="wish-input" id="birthday-wish" name="wish" type="text" maxlength="100" placeholder="A wish for the year ahead…" autocomplete="off" required>
+            <button class="wish-send" id="send-wish" type="submit">Send wish ✨</button>
+            <p class="wish-status" id="wish-status" aria-live="polite">Your candles unlock after your wish takes flight.</p>
+          </form>
+          <svg class="cake-sticker" viewBox="0 0 100 112" aria-hidden="true"><g stroke="#956f68" stroke-width="2"><circle cx="25" cy="24" r="13" fill="#d5ad91"/><circle cx="75" cy="24" r="13" fill="#d5ad91"/><ellipse cx="50" cy="59" rx="33" ry="34" fill="#e3c2a8"/><ellipse cx="50" cy="96" rx="24" ry="12" fill="#d7b296"/><ellipse cx="18" cy="72" rx="10" ry="18" fill="#e3c2a8"/><ellipse cx="82" cy="72" rx="10" ry="18" fill="#e3c2a8"/><ellipse cx="50" cy="64" rx="17" ry="13" fill="#f5e2d2"/><circle cx="39" cy="52" r="2.5" fill="#493843"/><circle cx="61" cy="52" r="2.5" fill="#493843"/><ellipse cx="50" cy="60" rx="4" ry="3" fill="#9a6670"/></g><path d="M43 69q7 6 14 0" fill="none" stroke="#9a6670" stroke-width="2"/><path d="M40 77l10 8 10-8-4 14H44z" fill="#d87a93"/></svg>
+          <div class="cake-flower" aria-hidden="true">✿</div>
+          <div class="cake-stage" aria-label="Birthday cake with three candles">
+            <div class="cake" id="birthday-cake">
+              <div class="candle-row"><button class="candle" type="button" aria-label="Blow out candle one" disabled><span class="flame"></span><span class="smoke"></span></button><button class="candle" type="button" aria-label="Blow out candle two" disabled><span class="flame"></span><span class="smoke"></span></button><button class="candle" type="button" aria-label="Blow out candle three" disabled><span class="flame"></span><span class="smoke"></span></button></div>
+              <div class="cake-icing"></div><div class="cake-bottom"></div><div class="cake-slice"></div><div class="cake-plate"></div>
+              <svg class="cake-knife" viewBox="0 0 170 48" aria-hidden="true"><path d="M5 22 107 10 117 21 108 34 5 26Z" fill="#d5d4ce" stroke="#8a7b78" stroke-width="2"/><path d="m112 17 42-5q8 0 8 8v7q0 7-8 8l-42-5Z" fill="#9b6674" stroke="#76525e" stroke-width="2"/><path d="M18 22 99 14" stroke="#fff" stroke-opacity=".72" stroke-width="2"/></svg>
+            </div>
+          </div>
+          <button class="cut-button" id="cut-cake" type="button" hidden>✧ Tap to Cut the Cake ✧</button>
+          <p class="cut-message" id="cut-message" aria-live="polite">Send your written wish to unlock the candles.</p>
+        </div>
+      </section>
+
+      <section class="section gift-section reveal" aria-labelledby="gift-title">
+        <div class="section-heading"><div><div class="kicker">A little surprise, with love</div><h2 id="gift-title">I saved one more gift for you.</h2></div><p>There’s chocolate, a GOAT-level teddy, flowers, and one very big little-brother heart inside.</p></div>
+        <div class="gift-stage glass" id="gift-stage">
+          <div class="gift-prizes" aria-hidden="true">
+            <div class="gift-prize prize-chocolate"><div class="chocolate-bar"><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="prize-label">Chocolate</span></div>
+            <div class="gift-prize prize-teddy">
+              <img src="./goat.jpg" alt="The plush goat teddy bear for my sister" decoding="async">
+              <span class="prize-label">GOAT teddy</span>
+            </div>
+            <div class="gift-prize prize-flowers">
+              <svg viewBox="0 0 90 110">
+                <path d="M45 48q-4 22-2 47m2-36q-18-8-24-20m25 35q17-17 25-18" fill="none" stroke="#718b68" stroke-width="3" stroke-linecap="round"/><path d="M42 70q-12-10-19-4 5 13 19 10m8 7q13-12 20-7-6 13-21 13" fill="#91a77e" stroke="#718b68" stroke-width="1.5"/>
+                <g fill="#d87a93"><ellipse cx="20" cy="29" rx="7" ry="12"/><ellipse cx="32" cy="19" rx="7" ry="12" transform="rotate(50 32 19)"/><ellipse cx="38" cy="34" rx="7" ry="12" transform="rotate(90 38 34)"/><ellipse cx="25" cy="42" rx="7" ry="12" transform="rotate(-35 25 42)"/><circle cx="29" cy="31" r="5" fill="#d4af37"/><ellipse cx="59" cy="21" rx="7" ry="12"/><ellipse cx="72" cy="30" rx="7" ry="12" transform="rotate(65 72 30)"/><ellipse cx="58" cy="39" rx="7" ry="12" transform="rotate(-40 58 39)"/><circle cx="63" cy="30" r="5" fill="#fff0c8"/><ellipse cx="42" cy="13" rx="6" ry="10"/><ellipse cx="50" cy="22" rx="6" ry="10" transform="rotate(65 50 22)"/><ellipse cx="38" cy="25" rx="6" ry="10" transform="rotate(-65 38 25)"/><circle cx="43" cy="21" r="4" fill="#d4af37"/></g>
+                <path d="M28 92q17 8 34 0l-6 14H34z" fill="#f3d9d4" stroke="#b67883" stroke-width="1.5"/><path d="m42 96 4 8 5-8" fill="none" stroke="#d4af37" stroke-width="2"/>
+              </svg>
+              <span class="prize-label">Flowers for you</span>
+            </div>
+            <div class="gift-prize prize-heart"><b>♥</b><span class="prize-label">All my love</span></div>
+          </div>
+          <span class="gift-sparkle one" aria-hidden="true">✦</span><span class="gift-sparkle two" aria-hidden="true">✧</span><span class="gift-sparkle three" aria-hidden="true">✦</span>
+          <button class="gift-open" id="open-gift" type="button" aria-expanded="false" aria-label="Open the birthday gift box">
+            <span class="gift-open-label" id="gift-open-label">Tap to open your gift ✿</span>
+            <span class="gift-box" aria-hidden="true"><span class="gift-base"></span></span>
+          </button>
+          <span class="gift-lid" aria-hidden="true"><span class="gift-bow"><span class="gift-knot"></span></span></span>
+        </div>
+        <p class="gift-note" id="gift-note" aria-live="polite">A little sweetness, a little sparkle, and a whole lot of love.</p>
+      </section>
+
+      <section class="section reveal" id="memories" aria-labelledby="memories-title">
+        <div class="section-heading"><div><div class="kicker">Our little scrapbook</div><h2 id="memories-title">Elder sister & younger brother.</h2></div><p>Six tiny reminders of the biggest thing: I got so lucky with you.</p></div>
+        <div class="polaroid-grid">
+          <article class="polaroid reveal"><span class="washi" aria-hidden="true"></span><div class="polaroid-photo photo-caring"><img class="polaroid-img" src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="A warm family moment that evokes caring support" loading="lazy"></div><h3 class="polaroid-caption">Always Caring</h3><p class="polaroid-story">Like a second mom who checks if I’ve eaten and always keeps me safe.</p></article>
+          <article class="polaroid reveal"><span class="washi" aria-hidden="true"></span><div class="polaroid-photo photo-love"><img class="polaroid-img" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Close friends sharing a carefree moment together" loading="lazy"></div><h3 class="polaroid-caption">Unconditional Love</h3><p class="polaroid-story">No matter how much we tease each other, your love is my biggest strength.</p></article>
+          <article class="polaroid reveal"><span class="washi" aria-hidden="true"></span><div class="polaroid-photo photo-help"><img class="polaroid-img" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="A team working together and sharing ideas" loading="lazy"></div><h3 class="polaroid-caption">Always Helpful</h3><p class="polaroid-story">My go-to problem solver, stepping in before I even have to ask.</p></article>
+          <article class="polaroid reveal"><span class="washi" aria-hidden="true"></span><div class="polaroid-photo photo-listen"><img class="polaroid-img" src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Friends sharing a joyful moment together" loading="lazy"></div><h3 class="polaroid-caption">Deeply Understanding</h3><p class="polaroid-story">You understand my silence and always know just how to make me smile.</p></article>
+          <article class="polaroid reveal"><span class="washi" aria-hidden="true"></span><div class="polaroid-photo photo-guidance"><img class="polaroid-img" src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="A glowing sunrise over the hills, like a guiding light" loading="lazy"></div><h3 class="polaroid-caption">My Guiding Light</h3><p class="polaroid-story">Thank you for guiding, protecting, and cheering for every little win.</p></article>
+          <article class="polaroid reveal"><span class="washi" aria-hidden="true"></span><div class="polaroid-photo photo-friends"><img class="polaroid-img" src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="A joyful group of loved ones celebrating together" loading="lazy"></div><h3 class="polaroid-caption">Forever Best Friends</h3><p class="polaroid-story">Lucky to be your younger brother in this lifetime and every other.</p></article>
+        </div>
+        <div class="sticker-row reveal">
+          <span>Two siblings, one team</span>
+          <svg viewBox="0 0 220 145" role="img" aria-label="Original cartoon illustration of a big sister and little brother waving">
+            <g class="character" stroke="#785e61" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="69" cy="45" r="24" fill="#f2c8a9"/><path d="M47 42q0-30 27-27 21 3 19 29l-10-13q-19 10-35 3z" fill="#72525a"/><circle cx="61" cy="45" r="2.3" fill="#493843"/><circle cx="77" cy="45" r="2.3" fill="#493843"/><path d="M63 54q7 6 13 0" fill="none"/><path d="M48 75q20-16 41 0l8 46H39z" fill="#d87a93"/><path d="M45 79 27 59m62 19 15-24" fill="none" stroke-width="8"/><path d="m103 54 4-10m-3 10 8-7m-9 7 11 1" fill="none" stroke="#d4af37" stroke-width="2"/>
+            </g>
+            <g class="character" stroke="#785e61" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="151" cy="61" r="20" fill="#e9bb9a"/><path d="M132 57q0-23 23-22 18 2 17 23l-9-9q-17 8-29 2z" fill="#584858"/><circle cx="145" cy="61" r="2" fill="#493843"/><circle cx="158" cy="61" r="2" fill="#493843"/><path d="M146 69q6 5 11 0" fill="none"/><path d="M132 86q18-14 37 0l8 35h-54z" fill="#9aabc1"/><path d="m136 88-15-17m49 18 12-24" fill="none" stroke-width="7"/><path d="M190 45v20m0-15c-10-11-18 0 0 5 10-13 18-2 0 5" fill="none" stroke="#8a9b79" stroke-width="2"/><circle cx="190" cy="39" r="7" fill="#efc7cf"/><path d="M190 32v-8m-7 11-6-5m20 5 6-5" fill="none" stroke="#d4af37"/>
+            </g>
+            <path d="M104 120q6-10 12 0 6-10 12 0-12 15-24 0z" fill="#d87a93"/><path d="M112 120v10" stroke="#8a9b79" stroke-width="2"/>
+          </svg>
+          <span>Best friends for life ✿</span>
+        </div>
+      </section>
+
+      <section class="section letter-section reveal" aria-labelledby="letter-title">
+        <article class="letter-card">
+          <div class="eyebrow">A letter from your little brother</div>
+          <h2 class="letter-heading" id="letter-title">To my first protector,<br>my forever person.</h2>
+          <p>Dear sis, thank you for all the times you have looked out for me, even when I was too young to know how much it meant. Thank you for your endless patience, for making me laugh when I needed it, for telling me the truth, and for making every hard day feel a little easier just by being there.</p>
+          <p>You have been my guide, my safe place, my biggest cheerleader, and my friend through every season. I hope today brings you the same warmth and happiness you have given me my whole life. You deserve all the flowers, all the cake, and every good thing that finds its way to you.</p>
+          <p>I will always be proud to be your little brother. I love you more than words can fit on a page. Happy birthday, sis.</p>
+          <div class="signature">With all my love,<small>Your little brother · [Your Name]</small></div>
+          <svg class="letter-bear" viewBox="0 0 100 112" aria-hidden="true"><g stroke="#956f68" stroke-width="2"><circle cx="25" cy="24" r="13" fill="#e1c4a4"/><circle cx="75" cy="24" r="13" fill="#e1c4a4"/><ellipse cx="50" cy="59" rx="33" ry="34" fill="#edd3b6"/><ellipse cx="50" cy="96" rx="24" ry="12" fill="#ddc09e"/><ellipse cx="18" cy="72" rx="10" ry="18" fill="#edd3b6"/><ellipse cx="82" cy="72" rx="10" ry="18" fill="#edd3b6"/><ellipse cx="50" cy="64" rx="17" ry="13" fill="#fbebd9"/><circle cx="39" cy="52" r="2.5" fill="#493843"/><circle cx="61" cy="52" r="2.5" fill="#493843"/><ellipse cx="50" cy="60" rx="4" ry="3" fill="#9a6670"/></g><path d="M43 69q7 6 14 0" fill="none" stroke="#9a6670" stroke-width="2"/><path d="M40 77l10 8 10-8-4 14H44z" fill="#d87a93"/></svg>
+        </article>
+      </section>
+    </main>
+    <footer>Pressed with love, sealed with a kiss, and sent to <span>the best sister ever</span>.</footer>
+  </div>
+
+  <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Play birthday melody"><span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="music-label">Play birthday chime</span></button>
+
+  <script>
+    // Edit these values to personalize the birthday card.
+    const birthday = {
+      sisterName: "BHAVIKA",
+      yourName: 'ASHOK',
+      birthDate: '2003-12-17T00:00:00'
+    };
+    document.querySelector('#welcome-title').innerHTML = `Happy Birthday,<br>${birthday.sisterName}!`;
+    document.querySelector('.birthday-message h1').textContent = `Happy Birthday, ${birthday.sisterName}!`;
+    document.querySelector('.signature small').textContent = `Your little brother · ${birthday.yourName}`;
+
+    // Keep the football goal, then race through the dated months to the birthday balloon reveal.
+    const introOverlay = document.querySelector('#football-intro');
+    const stadium = document.querySelector('#stadium');
+    const scoreboard = document.querySelector('#scoreboard');
+    const stadiumCaption = document.querySelector('#stadium-caption');
+    const dateCalendar = document.querySelector('#date-calendar');
+    const calendarGrid = document.querySelector('#calendar-grid');
+    const monthName = document.querySelector('#month-name');
+    const monthCount = document.querySelector('#month-count');
+    const dateCaption = document.querySelector('#date-caption');
+    const birthdayCelebration = document.querySelector('#birthday-celebration');
+    const birthdayBalloonLayer = document.querySelector('#birthday-balloon-layer');
+    const stadiumSoundButton = document.querySelector('#stadium-sound-toggle');
+    const stadiumSoundIcon = stadiumSoundButton.querySelector('.sound-icon');
+    const stadiumSoundLabel = stadiumSoundButton.querySelector('.sound-label');
+    const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const birthDate = new Date(birthday.birthDate);
+    const birthdayMonth = birthDate.getMonth();
+    const birthdayDay = birthDate.getDate();
+    const introTimers = [];
+    let introFinished = false;
+    let stadiumSoundEnabled = false;
+    let stadiumAudioContext;
+    let stadiumMaster;
+    let crowdSource;
+    let crowdGain;
+    document.body.classList.add('intro-active');
+    function afterIntro(delay, callback) {
+      introTimers.push(window.setTimeout(callback, delay));
+    }
+    function finishBirthdayIntro() {
+      if (introFinished) return;
+      introFinished = true;
+      introTimers.forEach(window.clearTimeout);
+      introOverlay.classList.add('is-ending');
+      introOverlay.setAttribute('aria-hidden', 'true');
+      introOverlay.setAttribute('aria-modal', 'false');
+      afterIntro(900, () => {
+        stopStadiumSound();
+        introOverlay.hidden = true;
+        document.body.classList.remove('intro-active');
+      });
+    }
+    function ensureStadiumAudio() {
+      if (stadiumAudioContext) return true;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return false;
+      stadiumAudioContext = new AudioContextClass();
+      stadiumMaster = stadiumAudioContext.createGain();
+      stadiumMaster.gain.value = 0;
+      stadiumMaster.connect(stadiumAudioContext.destination);
+      const noiseBuffer = stadiumAudioContext.createBuffer(1, stadiumAudioContext.sampleRate * 2, stadiumAudioContext.sampleRate);
+      const noiseData = noiseBuffer.getChannelData(0);
+      for (let index = 0; index < noiseData.length; index++) noiseData[index] = (Math.random() * 2 - 1) * .55;
+      crowdSource = stadiumAudioContext.createBufferSource();
+      crowdSource.buffer = noiseBuffer;
+      crowdSource.loop = true;
+      const crowdFilter = stadiumAudioContext.createBiquadFilter();
+      crowdFilter.type = 'bandpass';
+      crowdFilter.frequency.value = 430;
+      crowdFilter.Q.value = .55;
+      crowdGain = stadiumAudioContext.createGain();
+      crowdGain.gain.value = .08;
+      crowdSource.connect(crowdFilter).connect(crowdGain).connect(stadiumMaster);
+      crowdSource.start();
+      return true;
+    }
+    function playStadiumWhistle() {
+      if (!stadiumSoundEnabled || !stadiumAudioContext || stadiumAudioContext.state !== 'running') return;
+      const start = stadiumAudioContext.currentTime + .08;
+      [1480, 1860].forEach((frequency, index) => {
+        const oscillator = stadiumAudioContext.createOscillator();
+        const envelope = stadiumAudioContext.createGain();
+        oscillator.type = 'sine';
+        oscillator.frequency.setValueAtTime(frequency, start);
+        oscillator.frequency.linearRampToValueAtTime(frequency * 1.12, start + .18);
+        oscillator.frequency.linearRampToValueAtTime(frequency * .94, start + .85);
+        envelope.gain.setValueAtTime(.0001, start);
+        envelope.gain.exponentialRampToValueAtTime(index ? .025 : .035, start + .07);
+        envelope.gain.exponentialRampToValueAtTime(.0001, start + .9);
+        oscillator.connect(envelope).connect(stadiumMaster);
+        oscillator.start(start);
+        oscillator.stop(start + .92);
+      });
+    }
+    function playStadiumCheer() {
+      if (!stadiumSoundEnabled || !stadiumAudioContext || stadiumAudioContext.state !== 'running') return;
+      const now = stadiumAudioContext.currentTime;
+      const cheerBuffer = stadiumAudioContext.createBuffer(1, Math.floor(stadiumAudioContext.sampleRate * 1.8), stadiumAudioContext.sampleRate);
+      const cheerData = cheerBuffer.getChannelData(0);
+      for (let index = 0; index < cheerData.length; index++) cheerData[index] = (Math.random() * 2 - 1) * (1 - index / cheerData.length * .35);
+      const cheer = stadiumAudioContext.createBufferSource();
+      cheer.buffer = cheerBuffer;
+      const cheerFilter = stadiumAudioContext.createBiquadFilter();
+      cheerFilter.type = 'bandpass';
+      cheerFilter.frequency.setValueAtTime(520, now);
+      cheerFilter.frequency.exponentialRampToValueAtTime(1450, now + .55);
+      cheerFilter.Q.value = .7;
+      const cheerEnvelope = stadiumAudioContext.createGain();
+      cheerEnvelope.gain.setValueAtTime(.0001, now);
+      cheerEnvelope.gain.exponentialRampToValueAtTime(.16, now + .2);
+      cheerEnvelope.gain.exponentialRampToValueAtTime(.0001, now + 1.75);
+      cheer.connect(cheerFilter).connect(cheerEnvelope).connect(stadiumMaster);
+      cheer.start(now);
+      cheer.stop(now + 1.8);
+      [523.25, 659.25, 783.99].forEach((frequency, index) => {
+        const note = stadiumAudioContext.createOscillator();
+        const envelope = stadiumAudioContext.createGain();
+        const noteStart = now + .12 + index * .12;
+        note.type = 'triangle';
+        note.frequency.value = frequency;
+        envelope.gain.setValueAtTime(.0001, noteStart);
+        envelope.gain.exponentialRampToValueAtTime(.035, noteStart + .04);
+        envelope.gain.exponentialRampToValueAtTime(.0001, noteStart + .58);
+        note.connect(envelope).connect(stadiumMaster);
+        note.start(noteStart);
+        note.stop(noteStart + .6);
+      });
+    }
+    function stopStadiumSound() {
+      if (!stadiumAudioContext || !stadiumMaster) return;
+      stadiumMaster.gain.setTargetAtTime(0, stadiumAudioContext.currentTime, .08);
+      window.setTimeout(() => {
+        if (crowdSource) {
+          try { crowdSource.stop(); } catch { /* The sound was already stopped. */ }
+          crowdSource.disconnect();
+          crowdSource = null;
+        }
+        stadiumAudioContext.close().catch(() => {});
+        stadiumAudioContext = null;
+        stadiumMaster = null;
+      }, 450);
+    }
+    stadiumSoundButton.addEventListener('click', async () => {
+      const enableSound = !stadiumSoundEnabled;
+      if (enableSound && !ensureStadiumAudio()) {
+        stadiumSoundLabel.textContent = 'Sound unavailable';
+        stadiumSoundButton.setAttribute('aria-label', 'Stadium sound unavailable');
+        return;
+      }
+      stadiumSoundEnabled = enableSound;
+      stadiumSoundButton.setAttribute('aria-pressed', String(enableSound));
+      stadiumSoundButton.setAttribute('aria-label', enableSound ? 'Mute stadium sound' : 'Enable stadium sound');
+      stadiumSoundIcon.textContent = enableSound ? '🔊' : '🔇';
+      stadiumSoundLabel.textContent = enableSound ? 'Stadium sound on' : 'Sound off · tap to enable';
+      if (enableSound) {
+        try {
+          await stadiumAudioContext.resume();
+          if (!stadiumSoundEnabled || !stadiumAudioContext) return;
+          stadiumMaster.gain.setTargetAtTime(.72, stadiumAudioContext.currentTime, .18);
+          playStadiumWhistle();
+        } catch {
+          stadiumSoundEnabled = false;
+          stadiumSoundButton.setAttribute('aria-pressed', 'false');
+          stadiumSoundButton.setAttribute('aria-label', 'Enable stadium sound');
+          stadiumSoundIcon.textContent = '🔇';
+          stadiumSoundLabel.textContent = 'Sound off · tap to enable';
+        }
+      } else if (stadiumAudioContext) {
+        stadiumMaster.gain.setTargetAtTime(0, stadiumAudioContext.currentTime, .08);
+      }
+    });
+    function renderMonthCalendar(monthIndex) {
+      const calendarYear = new Date().getFullYear();
+      calendarGrid.replaceChildren();
+      ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'].forEach((weekday) => {
+        const label = document.createElement('span');
+        label.className = 'weekday';
+        label.textContent = weekday;
+        calendarGrid.append(label);
+      });
+      const firstWeekday = (new Date(calendarYear, monthIndex, 1).getDay() + 6) % 7;
+      for (let blank = 0; blank < firstWeekday; blank++) {
+        const spacer = document.createElement('span');
+        spacer.className = 'blank';
+        spacer.setAttribute('aria-hidden', 'true');
+        calendarGrid.append(spacer);
+      }
+      const daysInMonth = new Date(calendarYear, monthIndex + 1, 0).getDate();
+      for (let day = 1; day <= daysInMonth; day++) {
+        const date = document.createElement('span');
+        date.textContent = day;
+        if (monthIndex === birthdayMonth && day === birthdayDay) {
+          date.id = 'birthday-date';
+          date.className = 'birthday-date';
+          date.setAttribute('aria-label', `${months[monthIndex]} ${day}, birthday`);
+        }
+        calendarGrid.append(date);
+      }
+      calendarGrid.setAttribute('aria-label', `${months[monthIndex]} ${calendarYear} calendar`);
+    }
+    function makeBirthdayBalloons() {
+      const colors = ['#e889a3', '#d4af37', '#b5a2d8', '#8a9b79', '#f4bdc8', '#f2a66f', '#91b8cb'];
+      for (let index = 0; index < 32; index++) {
+        const balloon = document.createElement('span');
+        balloon.className = 'birthday-balloon';
+        balloon.style.setProperty('--left', `${Math.random() * 96}%`);
+        balloon.style.setProperty('--size', `${46 + Math.random() * 48}px`);
+        balloon.style.setProperty('--balloon', colors[index % colors.length]);
+        balloon.style.setProperty('--duration', `${6.2 + Math.random() * 2.2}s`);
+        balloon.style.setProperty('--delay', `${Math.random() * .9}s`);
+        balloon.style.setProperty('--sway', `${Math.random() * 90 - 45}px`);
+        birthdayBalloonLayer.append(balloon);
+      }
+    }
+    function showBirthdayCelebration() {
+      introOverlay.classList.add('show-birthday');
+      birthdayCelebration.setAttribute('aria-hidden', 'false');
+      birthdayBalloonLayer.classList.add('is-rising');
+      launchConfetti(280);
+      afterIntro(6800, finishBirthdayIntro);
+    }
+    function markBirthdayDate() {
+      monthCount.textContent = 'December · the day we were waiting for';
+      dateCaption.textContent = 'December 17 — your special day!';
+      afterIntro(1000, () => {
+        dateCalendar.classList.add('is-zooming');
+        afterIntro(1150, showBirthdayCelebration);
+      });
+    }
+    function playMonths(monthIndex = 0) {
+      monthName.classList.remove('is-changing');
+      monthName.textContent = months[monthIndex];
+      monthName.classList.add('is-changing');
+      monthCount.textContent = `Month ${monthIndex + 1} of 12`;
+      renderMonthCalendar(monthIndex);
+      dateCaption.textContent = monthIndex === birthdayMonth ? 'We found your special day…' : 'A year full of lovely moments';
+      if (monthIndex === months.length - 1) {
+        afterIntro(420, markBirthdayDate);
+        return;
+      }
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      afterIntro(reducedMotion ? 75 : 500, () => playMonths(monthIndex + 1));
+    }
+    function startCalendarSequence() {
+      if (introFinished) return;
+      if (stadiumSoundEnabled && crowdGain && stadiumAudioContext) crowdGain.gain.setTargetAtTime(0, stadiumAudioContext.currentTime, .2);
+      stadiumSoundButton.disabled = true;
+      stadium.classList.add('is-closing');
+      introOverlay.classList.add('show-calendar');
+      afterIntro(1000, () => playMonths());
+    }
+    makeBirthdayBalloons();
+    document.querySelector('#skip-intro').addEventListener('click', finishBirthdayIntro);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      stadium.classList.add('running', 'kicking', 'goal-scored');
+      startCalendarSequence();
+    } else {
+      stadium.classList.add('running');
+      afterIntro(3300, () => stadium.classList.add('kicking'));
+      afterIntro(4800, () => {
+        stadium.classList.add('goal-scored');
+        scoreboard.classList.add('is-scored');
+        scoreboard.setAttribute('aria-label', 'Sister FC one, ordinary day zero');
+        document.querySelector('#score-home').textContent = '01';
+        stadiumCaption.textContent = 'GOAL! SIS FC takes the cup!';
+        playStadiumCheer();
+        launchConfetti(105);
+      });
+      afterIntro(5500, startCalendarSequence);
+    }
+
+    // Postcard opening, petal burst, and gentle confetti.
+    const postcard = document.querySelector('#postcard');
+    const openPostcardButton = document.querySelector('#open-postcard');
+    openPostcardButton.setAttribute('aria-expanded', 'false');
+    openPostcardButton.addEventListener('click', () => {
+      if (postcard.classList.contains('is-open')) return;
+      postcard.classList.add('is-open');
+      openPostcardButton.setAttribute('aria-expanded', 'true');
+      openPostcardButton.disabled = true;
+      launchConfetti(145);
+      burstPetals(24);
+    });
+
+    // Build subtle falling petals and a short-lived burst from the postcard seal.
+    for (let i = 0; i < 13; i++) {
+      const petal = document.createElement('span');
+      petal.className = 'petal';
+      petal.setAttribute('aria-hidden', 'true');
+      petal.style.left = `${Math.random() * 100}vw`;
+      petal.style.setProperty('--sway', `${Math.random() * 180 - 90}px`);
+      petal.style.animationDuration = `${14 + Math.random() * 17}s`;
+      petal.style.animationDelay = `${-Math.random() * 28}s`;
+      petal.style.opacity = `${.28 + Math.random() * .42}`;
+      document.body.append(petal);
+    }
+    function burstPetals(count, source = document.querySelector('#opening')) {
+      const opening = source.getBoundingClientRect();
+      for (let i = 0; i < count; i++) {
+        const petal = document.createElement('span');
+        petal.className = 'petal';
+        petal.style.left = `${opening.left + opening.width / 2}px`;
+        petal.style.top = `${opening.top + opening.height / 2}px`;
+        petal.style.position = 'fixed';
+        petal.style.zIndex = '18';
+        petal.style.animation = 'none';
+        petal.style.opacity = '1';
+        petal.style.transition = `transform ${.8 + Math.random() * .8}s ease-out,opacity 1.3s ease`;
+        document.body.append(petal);
+        requestAnimationFrame(() => {
+          petal.style.transform = `translate(${Math.random() * 560 - 280}px,${Math.random() * 420 - 210}px) rotate(${Math.random() * 500}deg)`;
+          petal.style.opacity = '0';
+        });
+        window.setTimeout(() => petal.remove(), 1800);
+      }
+    }
+
+    // One opening, four keepsakes, and a rose-gold confetti shower.
+    const giftStage = document.querySelector('#gift-stage');
+    const openGiftButton = document.querySelector('#open-gift');
+    const giftNote = document.querySelector('#gift-note');
+    openGiftButton.addEventListener('click', () => {
+      if (giftStage.classList.contains('is-open')) return;
+      giftStage.classList.add('is-open');
+      openGiftButton.setAttribute('aria-expanded', 'true');
+      document.querySelector('#gift-open-label').textContent = 'Your surprise is here ✨';
+      giftNote.textContent = 'Chocolate, flowers, your GOAT teddy—and all my love, big sis!';
+      launchConfetti(240);
+      burstPetals(28, giftStage);
+    });
+
+    // Canvas confetti is drawn inline so the page needs no third-party JS.
+    const confettiCanvas = document.querySelector('#confetti-canvas');
+    const confettiContext = confettiCanvas.getContext('2d');
+    let confettiBits = [];
+    let confettiFrame = 0;
+    function sizeCanvas(canvas, context) {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(window.innerWidth * ratio);
+      canvas.height = Math.floor(window.innerHeight * ratio);
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+    sizeCanvas(confettiCanvas, confettiContext);
+    function launchConfetti(amount = 190) {
+      const colors = ['#D87A93','#D4AF37','#B5A2D8','#f4bdc8','#8A9B79','#fff8e9'];
+      confettiBits = Array.from({ length: amount }, () => ({ x: window.innerWidth * (.15 + Math.random() * .7), y: window.innerHeight * (.18 + Math.random() * .22), vx: (Math.random() - .5) * 9, vy: -Math.random() * 8 - 1, gravity: .13 + Math.random() * .08, size: 3 + Math.random() * 5, spin: (Math.random() - .5) * .23, angle: Math.random() * Math.PI, color: colors[Math.floor(Math.random() * colors.length)], life: 130 + Math.random() * 75 }));
+      if (!confettiFrame) drawConfetti();
+    }
+    function drawConfetti() {
+      confettiContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      confettiBits = confettiBits.filter((bit) => bit.life > 0 && bit.y < window.innerHeight + 20);
+      confettiBits.forEach((bit) => {
+        bit.x += bit.vx; bit.y += bit.vy; bit.vy += bit.gravity; bit.angle += bit.spin; bit.life--;
+        confettiContext.save(); confettiContext.translate(bit.x, bit.y); confettiContext.rotate(bit.angle);
+        confettiContext.globalAlpha = Math.min(1, bit.life / 25); confettiContext.fillStyle = bit.color;
+        confettiContext.fillRect(-bit.size / 2, -bit.size / 3, bit.size, bit.size * .66); confettiContext.restore();
+      });
+      if (confettiBits.length) confettiFrame = requestAnimationFrame(drawConfetti);
+      else { confettiFrame = 0; confettiContext.clearRect(0, 0, window.innerWidth, window.innerHeight); }
+    }
+    window.addEventListener('resize', () => sizeCanvas(confettiCanvas, confettiContext));
+
+    // Send a written wish as a shooting star before unlocking the candle interaction.
+    const wishForm = document.querySelector('#birthday-wish-form');
+    const wishInput = document.querySelector('#birthday-wish');
+    const wishButton = document.querySelector('#send-wish');
+    const wishStatus = document.querySelector('#wish-status');
+    const wishStarLayer = document.querySelector('#wish-star-layer');
+    let birthdayWishSent = false;
+    wishForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const wish = wishInput.value.trim();
+      if (!wish) {
+        wishStatus.textContent = 'Add a little wish before sending it to the stars.';
+        wishInput.focus();
+        return;
+      }
+      if (birthdayWishSent) return;
+      birthdayWishSent = true;
+      const shootingStar = document.createElement('span');
+      shootingStar.className = 'wish-shooting-star';
+      const wishText = document.createElement('span');
+      wishText.textContent = wish;
+      shootingStar.append(wishText);
+      const formBounds = wishForm.getBoundingClientRect();
+      shootingStar.style.setProperty('--start-x', `${formBounds.left + formBounds.width / 2}px`);
+      shootingStar.style.setProperty('--start-y', `${formBounds.top + formBounds.height / 2}px`);
+      shootingStar.style.setProperty('--travel-x', `${Math.min(window.innerWidth * .42, 320)}px`);
+      shootingStar.style.setProperty('--travel-y', `${-Math.min(window.innerHeight * .58, 440)}px`);
+      wishStarLayer.append(shootingStar);
+      shootingStar.addEventListener('animationend', () => shootingStar.remove(), { once: true });
+      wishInput.disabled = true;
+      wishButton.disabled = true;
+      candles.forEach((candle) => { candle.disabled = false; });
+      wishStatus.textContent = 'Your wish is on its way to the stars ✨';
+      cakePrompt.textContent = 'Wish launched! Close your eyes, make one more, and tap the candles.';
+      cutMessage.textContent = 'Your candles are ready. Tap each one to make your wish.';
+    });
+
+    // Cake wish step: extinguish every candle, then reveal the cake-cut button.
+    const candles = [...document.querySelectorAll('.candle')];
+    const cutButton = document.querySelector('#cut-cake');
+    const cutMessage = document.querySelector('#cut-message');
+    const cakePrompt = document.querySelector('#cake-prompt');
+    let cakeHasBeenCut = false;
+    candles.forEach((candle) => candle.addEventListener('click', () => {
+      if (candle.classList.contains('is-out') || cakeHasBeenCut) return;
+      candle.classList.add('is-out'); candle.setAttribute('aria-pressed', 'true');
+      const remaining = candles.filter((item) => !item.classList.contains('is-out')).length;
+      if (remaining === 0) {
+        cakePrompt.textContent = 'Wish sent straight to the stars. Now for the best part…';
+        cutMessage.textContent = 'Your wish is safe. Let’s cut you a slice!';
+        cutButton.hidden = false;
+        cutButton.focus({ preventScroll: true });
+        burstPetals(14);
+      } else cutMessage.textContent = `${remaining} candle${remaining === 1 ? '' : 's'} left to blow out…`;
+    }));
+    cutButton.addEventListener('click', () => {
+      if (cakeHasBeenCut) return;
+      cakeHasBeenCut = true;
+      document.querySelector('#birthday-cake').classList.add('is-cut');
+      cutButton.disabled = true;
+      cutButton.textContent = '✿ The first slice is yours! ✿';
+      cutMessage.textContent = 'Happy birthday, sis! May your year be every bit as sweet.';
+      launchConfetti(220);
+      setMusicPlaying(true);
+    });
+
+    // Sparkles twinkle across the paper and softly connect near the pointer.
+    const sparkleCanvas = document.querySelector('#sparkle-canvas');
+    const sparkleContext = sparkleCanvas.getContext('2d');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const snowCanvas = document.querySelector('#snow-canvas');
+    const snowContext = snowCanvas.getContext('2d');
+    let snowWidth = 0;
+    let snowHeight = 0;
+    let snowflakes = [];
+    function resizeSnow() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      snowWidth = window.innerWidth;
+      snowHeight = window.innerHeight;
+      snowCanvas.width = Math.floor(snowWidth * ratio);
+      snowCanvas.height = Math.floor(snowHeight * ratio);
+      snowContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const count = Math.min(110, Math.max(42, Math.floor(snowWidth * snowHeight / 13000)));
+      snowflakes = Array.from({ length: count }, () => ({ x: Math.random() * snowWidth, y: Math.random() * snowHeight, radius: .8 + Math.random() * 2.2, speed: .35 + Math.random() * .85, drift: .25 + Math.random() * .7, phase: Math.random() * 6.28, alpha: .24 + Math.random() * .46 }));
+      drawSnow();
+    }
+    function drawSnow() {
+      snowContext.clearRect(0, 0, snowWidth, snowHeight);
+      snowflakes.forEach((flake) => {
+        snowContext.beginPath();
+        snowContext.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+        snowContext.fillStyle = `rgba(255,255,255,${flake.alpha})`;
+        snowContext.shadowBlur = flake.radius > 2 ? 5 : 2;
+        snowContext.shadowColor = 'rgba(255,255,255,.55)';
+        snowContext.fill();
+        snowContext.shadowBlur = 0;
+      });
+    }
+    function animateSnow(time) {
+      snowflakes.forEach((flake) => {
+        flake.y += flake.speed;
+        flake.x += Math.sin(time * .00055 + flake.phase) * flake.drift;
+        if (flake.y > snowHeight + 5) {
+          flake.y = -5;
+          flake.x = Math.random() * snowWidth;
+        }
+        if (flake.x < -5) flake.x = snowWidth + 5;
+        else if (flake.x > snowWidth + 5) flake.x = -5;
+      });
+      drawSnow();
+      if (!reducedMotion) requestAnimationFrame(animateSnow);
+    }
+    resizeSnow();
+    if (!reducedMotion) requestAnimationFrame(animateSnow);
+    window.addEventListener('resize', resizeSnow, { passive: true });
+    const pointer = { x: -1000, y: -1000 };
+    let sparkleWidth = 0; let sparkleHeight = 0; let sparkles = [];
+    function resizeSparkles() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      sparkleWidth = window.innerWidth; sparkleHeight = window.innerHeight;
+      sparkleCanvas.width = Math.floor(sparkleWidth * ratio); sparkleCanvas.height = Math.floor(sparkleHeight * ratio);
+      sparkleContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const count = Math.min(95, Math.max(35, Math.floor(sparkleWidth * sparkleHeight / 14000)));
+      sparkles = Array.from({ length: count }, () => ({ x: Math.random() * sparkleWidth, y: Math.random() * sparkleHeight, r: .7 + Math.random() * 1.5, phase: Math.random() * 6.28, alpha: .2 + Math.random() * .55 }));
+      drawSparkles(0);
+    }
+    function drawSparkles(time) {
+      sparkleContext.clearRect(0, 0, sparkleWidth, sparkleHeight);
+      sparkles.forEach((star) => {
+        const alpha = reducedMotion ? star.alpha : star.alpha * (.68 + Math.sin(time * .001 + star.phase) * .32);
+        sparkleContext.beginPath(); sparkleContext.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+        sparkleContext.fillStyle = `rgba(212,175,55,${alpha})`; sparkleContext.shadowBlur = 9; sparkleContext.shadowColor = '#D87A93'; sparkleContext.fill(); sparkleContext.shadowBlur = 0;
+        const distance = Math.hypot(star.x - pointer.x, star.y - pointer.y);
+        if (distance < 125) { sparkleContext.beginPath(); sparkleContext.moveTo(star.x, star.y); sparkleContext.lineTo(pointer.x, pointer.y); sparkleContext.strokeStyle = `rgba(216,122,147,${(1 - distance / 125) * .22})`; sparkleContext.lineWidth = .7; sparkleContext.stroke(); }
+      });
+      if (!reducedMotion) requestAnimationFrame(drawSparkles);
+    }
+    resizeSparkles();
+    window.addEventListener('resize', resizeSparkles);
+    window.addEventListener('pointermove', (event) => { pointer.x = event.clientX; pointer.y = event.clientY; if (reducedMotion) drawSparkles(0); }, { passive: true });
+
+    // If a stock-photo request ever fails, remove the broken image and show its pastel CSS backdrop.
+    document.querySelectorAll('.polaroid-img').forEach((image) => {
+      image.addEventListener('error', () => image.remove(), { once: true });
+    });
+
+    // Stagger the Polaroids and decorations into view as the reader scrolls.
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } });
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach((item, index) => {
+      item.style.transitionDelay = `${Math.min(index % 6, 4) * 80}ms`;
+      revealObserver.observe(item);
+    });
+
+    // Web Audio API melody, started only after the user asks for it or cuts the cake.
+    const musicButton = document.querySelector('#music-toggle');
+    const musicLabel = musicButton.querySelector('.music-label');
+    let audioContext; let melodyTimer; let noteIndex = 0; let nextNoteAt = 0;
+    const beat = .38;
+    const melody = [[392,1],[392,1],[440,2],[392,2],[523,2],[494,4],[392,1],[392,1],[440,2],[392,2],[587,2],[523,4],[392,1],[392,1],[784,2],[659,2],[523,2],[494,2],[440,4],[698,1],[698,1],[659,2],[523,2],[587,2],[523,4]];
+    function playNextNote() {
+      if (!audioContext || audioContext.state !== 'running') return;
+      const [frequency, duration] = melody[noteIndex % melody.length];
+      const start = Math.max(audioContext.currentTime + .025, nextNoteAt);
+      const oscillator = audioContext.createOscillator(); const gain = audioContext.createGain();
+      oscillator.type = 'sine'; oscillator.frequency.value = frequency;
+      gain.gain.setValueAtTime(.0001, start); gain.gain.exponentialRampToValueAtTime(.105, start + .035); gain.gain.exponentialRampToValueAtTime(.0001, start + duration * beat * .88);
+      oscillator.connect(gain).connect(audioContext.destination); oscillator.start(start); oscillator.stop(start + duration * beat);
+      nextNoteAt = start + duration * beat; noteIndex++;
+      melodyTimer = window.setTimeout(playNextNote, duration * beat * 1000);
+    }
+    function setMusicPlaying(playing) {
+      if (playing && musicButton.getAttribute('aria-pressed') === 'true') return;
+      musicButton.setAttribute('aria-pressed', String(playing));
+      musicButton.setAttribute('aria-label', playing ? 'Mute birthday melody' : 'Play birthday melody');
+      musicLabel.textContent = playing ? 'Mute birthday chime' : 'Play birthday chime';
+      if (playing) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) { musicLabel.textContent = 'Audio unavailable'; return; }
+        if (!audioContext) audioContext = new AudioContextClass();
+        audioContext.resume().then(() => {
+          if (musicButton.getAttribute('aria-pressed') !== 'true') return;
+          if (nextNoteAt < audioContext.currentTime) nextNoteAt = audioContext.currentTime + .05;
+          playNextNote();
+        }).catch(() => { musicLabel.textContent = 'Tap to play chime'; });
+      } else {
+        window.clearTimeout(melodyTimer);
+        if (audioContext) audioContext.suspend();
+      }
+    }
+    musicButton.addEventListener('click', () => setMusicPlaying(musicButton.getAttribute('aria-pressed') !== 'true'));
+  </script>
+</body>
+</html>
